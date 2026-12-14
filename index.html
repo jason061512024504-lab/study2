@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>건축설비 이론·변형 마스터 · 기말고사 대비</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-sub: #F8FAFC;
+    --surface-hover: #F1F5F9;
+    --text-main: #0F172A;
+    --text-sub: #475569;
+    --text-muted: #94A3B8;
+    --border: #E2E8F0;
+    --primary: #2563EB;
+    --primary-soft: rgba(37, 99, 235, 0.1);
+    --primary-hover: #1D4ED8;
+    --purple: #7C3AED;
+    --purple-soft: rgba(124, 58, 237, 0.11);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.12);
+    --danger: #DC2626;
+    --danger-soft: rgba(220, 38, 38, 0.1);
+    --warning: #D97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #151E32;
+    --surface-sub: #1C2742;
+    --surface-hover: #243152;
+    --text-main: #F8FAFC;
+    --text-sub: #CBD5E1;
+    --text-muted: #64748B;
+    --border: #263450;
+    --primary: #3B82F6;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --primary-hover: #60A5FA;
+    --purple: #A78BFA;
+    --purple-soft: rgba(167, 139, 250, 0.16);
+    --success: #10B981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.15);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.55;
+    padding-top: calc(64px + var(--safe-top));
+    padding-bottom: calc(84px + var(--safe-bottom));
+    transition: background-color 0.38s var(--ease-out), color 0.38s var(--ease-out);
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .app-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: calc(64px + var(--safe-top));
+    padding-top: var(--safe-top);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-inner {
+    width: 100%;
+    max-width: 1120px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: -2px;
+  }
+
+  /* Desktop / Tablet Top Nav */
+  .top-nav {
+    display: none;
+    position: relative;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .top-nav-indicator {
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px;
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.42s var(--ease-out), width 0.42s var(--ease-out);
+    z-index: 0;
+  }
+
+  .top-nav-btn {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.35s var(--ease-out);
+  }
+
+  .top-nav-btn.active {
+    color: var(--primary);
+  }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-main);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.28s var(--ease-out), background-color 0.28s var(--ease-out);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+    background: var(--surface-hover);
+  }
+
+  /* Mobile Bottom Nav (4 Tabs) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: calc(68px + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+  }
+
+  .bottom-nav-indicator {
+    position: absolute;
+    top: 0; left: 0;
+    height: 3px;
+    width: 25%;
+    background: var(--primary);
+    border-radius: 0 0 4px 4px;
+    transition: transform 0.44s var(--ease-out);
+  }
+
+  .bottom-nav-btn {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.35s var(--ease-out), transform 0.25s var(--ease-out);
+  }
+
+  .bottom-nav-btn:active {
+    transform: scale(0.96);
+  }
+
+  .bottom-nav-btn.active {
+    color: var(--primary);
+  }
+
+  @media (min-width: 780px) {
+    body { padding-bottom: 48px; }
+    .top-nav { display: flex; }
+    .bottom-nav { display: none; }
+  }
+
+  /* Container */
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  /* View Transitions */
+  .tab-view {
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.42s var(--ease-out), transform 0.42s var(--ease-out);
+  }
+
+  .tab-view.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Controls & Chips */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.34s var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip:hover {
+    background: var(--surface-hover);
+  }
+
+  .chip:active {
+    transform: scale(0.97);
+  }
+
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-main);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.975);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-danger-soft {
+    background: var(--danger-soft);
+    border-color: transparent;
+    color: var(--danger);
+  }
+
+  /* Summary Banner */
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.5s var(--ease-out);
+  }
+
+  /* Grid Layout for iPad & PC */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 760px) {
+    .cards-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Note Card */
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.38s var(--ease-out), box-shadow 0.38s var(--ease-out);
+    animation: cardFadeUp 0.46s var(--ease-out) both;
+  }
+
+  @keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .note-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .note-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .note-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-list li {
+    font-size: 14px;
+    color: var(--text-sub);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .note-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 9px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .kw {
+    color: var(--text-main);
+    font-weight: 700;
+    background: var(--primary-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+    transition: filter 0.35s var(--ease-out), background-color 0.35s var(--ease-out);
+  }
+
+  body.hide-kw .kw {
+    filter: blur(5px);
+    user-select: none;
+    cursor: pointer;
+  }
+
+  body.hide-kw .kw.revealed {
+    filter: none;
+  }
+
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .comp-table th, .comp-table td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+  }
+
+  .comp-table th {
+    background: var(--surface-sub);
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+    animation: cardFadeUp 0.46s var(--ease-out) both;
+  }
+
+  .q-card.answered-correct {
+    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+  }
+
+  .q-card.answered-wrong {
+    border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .badge-freq {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: transparent;
+  }
+
+  .badge-cat {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: transparent;
+  }
+
+  .badge-variant {
+    background: var(--purple-soft);
+    color: var(--purple);
+    border-color: transparent;
+  }
+
+  .star-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    transition: transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+
+  .star-btn.active {
+    color: #F59E0B;
+  }
+
+  .star-btn:active {
+    transform: scale(0.88);
+  }
+
+  .q-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    min-height: 46px;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background-color 0.36s var(--ease-out), border-color 0.36s var(--ease-out), transform 0.32s var(--ease-out);
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: scale(0.985);
+    background: var(--primary-soft);
+  }
+
+  .opt-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+    transition: all 0.36s var(--ease-out);
+  }
+
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .opt-btn.selected .opt-num {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .opt-btn.correct .opt-num {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .opt-btn.wrong .opt-num {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-sub);
+    border-left: 3.5px solid var(--primary);
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.6;
+    animation: expReveal 0.42s var(--ease-out) both;
+  }
+
+  .exp-box.variant-exp {
+    border-left-color: var(--purple);
+  }
+
+  @keyframes expReveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .exp-title {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Exam Quick Jump Bar */
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 720px) {
+    .jump-grid {
+      grid-template-columns: repeat(20, 1fr);
+    }
+  }
+
+  .jump-dot {
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+  }
+
+  .jump-dot.done {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .jump-dot.ok {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .jump-dot.no {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: calc(82px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--text-main);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.38s var(--ease-out), transform 0.38s var(--ease-out);
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (min-width: 780px) {
+    .toast { bottom: 28px; }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 44px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">설</div>
+      <div>
+        <span class="brand-title">건축설비 이론·변형 마스터</span>
+        <span class="brand-sub">기말고사 대비 · 기출 85제 + 변형 35제</span>
+      </div>
+    </div>
+
+    <nav class="top-nav" id="topNav">
+      <div class="top-nav-indicator" id="topIndicator"></div>
+      <button class="top-nav-btn active" data-tab="notes" onclick="switchTab('notes')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        암기노트
+      </button>
+      <button class="top-nav-btn" data-tab="past" onclick="switchTab('past')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        단골 45제
+      </button>
+      <button class="top-nav-btn" data-tab="variant" onclick="switchTab('variant')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        변형 35제
+      </button>
+      <button class="top-nav-btn" data-tab="exam" onclick="switchTab('exam')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        랜덤 40제 · 오답
+      </button>
+    </nav>
+
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="테마 전환" title="다크/라이트 모드">
+      <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: 이론 암기노트 -->
+  <section id="tab-notes" class="tab-view active">
+    <div class="toolbar">
+      <div class="chip-group" id="noteFilterGroup">
+        <button class="chip active" onclick="filterNotes('all', this)">전체 파트</button>
+        <button class="chip" onclick="filterNotes('위생', this)">급배수·위생</button>
+        <button class="chip" onclick="filterNotes('공조', this)">공조·난방·열원</button>
+        <button class="chip" onclick="filterNotes('전기소방', this)">전기·조명·소방·가스</button>
+      </div>
+      <button class="btn btn-primary" id="hideKwBtn" onclick="toggleHideKeywords()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        핵심 키워드 가리기
+      </button>
+    </div>
+    <div class="cards-grid two-col" id="notesContainer"></div>
+  </section>
+
+  <!-- TAB 2: 단골 기출 45제 -->
+  <section id="tab-past" class="tab-view">
+    <div class="summary-card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-label">풀이 완료</span>
+          <span class="stat-val" id="pastSolvedStat">0 / 45</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">정답률</span>
+          <span class="stat-val" id="pastAccStat">0%</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text-sub);">
+          <span>학습 진행률</span>
+          <span id="pastPctText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="pastProgressFill" style="width:0%"></div></div>
+      </div>
+      <button class="btn btn-danger-soft" onclick="resetPastProgress()">기록 초기화</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="chip-group" id="pastCatChips">
+        <button class="chip active" onclick="setPastFilter('cat', 'all', this)">전체 단원</button>
+        <button class="chip" onclick="setPastFilter('cat', '위생', this)">급배수·위생</button>
+        <button class="chip" onclick="setPastFilter('cat', '공조', this)">공조·난방</button>
+        <button class="chip" onclick="setPastFilter('cat', '전기소방', this)">전기·조명·소방·가스</button>
+      </div>
+      <div class="chip-group">
+        <button class="chip" id="pastStarFilter" onclick="togglePastStarFilter(this)">별표 문항만</button>
+        <button class="chip" id="pastUnsolvedFilter" onclick="togglePastUnsolvedFilter(this)">미풀이만</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="pastContainer"></div>
+  </section>
+
+  <!-- TAB 3: 기출 응용 변형 35제 -->
+  <section id="tab-variant" class="tab-view">
+    <div class="summary-card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-label">변형 문제 풀이</span>
+          <span class="stat-val" id="varSolvedStat">0 / 35</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">정답률</span>
+          <span class="stat-val" id="varAccStat">0%</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text-sub);">
+          <span>함정·역발상 숙달도</span>
+          <span id="varPctText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="varProgressFill" style="width:0%;background:var(--purple);"></div></div>
+      </div>
+      <button class="btn btn-danger-soft" onclick="resetVarProgress()">기록 초기화</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="chip-group" id="varTypeChips">
+        <button class="chip active" onclick="setVarFilter('all', this)">전체 변형 35제</button>
+        <button class="chip" onclick="setVarFilter('역발상', this)">선지 반전 (옳은/틀린)</button>
+        <button class="chip" onclick="setVarFilter('짝꿍치환', this)">짝꿍 개념 치환</button>
+        <button class="chip" onclick="setVarFilter('수치함정', this)">기준치·수치 함정</button>
+      </div>
+      <button class="btn" onclick="shuffleVariants()">문항 순서 섞기</button>
+    </div>
+
+    <div class="cards-grid" id="variantContainer"></div>
+  </section>
+
+  <!-- TAB 4: 랜덤 기출 40제 & 전용 오답노트 -->
+  <section id="tab-exam" class="tab-view">
+    <div class="summary-card" style="flex-direction:column;align-items:stretch;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div class="chip-group">
+          <button class="chip active" id="examSubQuizBtn" onclick="switchExamSub('quiz')">랜덤 40제 모의</button>
+          <button class="chip" id="examSubWrongBtn" onclick="switchExamSub('wrong')">전용 오답노트 (<span id="wrongCountBadge">0</span>)</button>
+        </div>
+        <div class="chip-group" id="examActionGroup">
+          <button class="btn" id="examPoolBtn" onclick="cycleExamPool()">출제: 기출+변형 혼합</button>
+          <button class="btn" id="examModeToggleBtn" onclick="toggleExamGradingMode()">채점: 즉시 확인</button>
+          <button class="btn btn-primary" onclick="submitExam()">전체 채점</button>
+          <button class="btn" onclick="generateNewExam()">새 40제</button>
+        </div>
+      </div>
+
+      <div id="examStatusPanel" style="margin-top:6px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--text-sub);">
+          <span id="examPoolDesc">기출 85제 + 변형 35제(총 120제)에서 빈출 가중 40문항 출제</span>
+          <strong id="examScoreText" style="color:var(--primary);font-size:15px;">진행 중 (0 / 40)</strong>
+        </div>
+        <div class="jump-grid" id="examJumpGrid"></div>
+      </div>
+    </div>
+
+    <div id="examQuizContainer" class="cards-grid"></div>
+    <div id="examWrongContainer" class="cards-grid" style="display:none;"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Nav (4 Tabs) -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-indicator" id="bottomIndicator"></div>
+  <button class="bottom-nav-btn active" data-tab="notes" onclick="switchTab('notes')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>암기노트</span>
+  </button>
+  <button class="bottom-nav-btn" data-tab="past" onclick="switchTab('past')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>단골 45제</span>
+  </button>
+  <button class="bottom-nav-btn" data-tab="variant" onclick="switchTab('variant')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+    <span>변형 35제</span>
+  </button>
+  <button class="bottom-nav-btn" data-tab="exam" onclick="switchTab('exam')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>랜덤 40제</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== 1. 이론 핵심 암기노트 데이터 ====================
+const NOTES_DATA = [
+  {
+    cat: '위생',
+    title: '급수방식 4종 핵심 비교 (매회 출제)',
+    items: [
+      '<span class="kw">수도직결방식</span>: 수질 오염 가능성이 가장 적고 설비비가 저렴하나, 단수 시 급수 불가 및 2층 이하 소규모 건물에 한정.',
+      '<span class="kw">고가수조방식</span>: 급수압력이 일정하고 대규모 급수 및 단수 시 일정량 급수가 가능하나, <span class="kw">수질 오염 가능성</span>이 가장 크며 구조체 보강 필요.',
+      '<span class="kw">압력수조방식</span>: 국부적 고압 급수 가능, 옥상 탱크 불필요하나 <span class="kw">급수압력 변동</span>이 심하고 기밀수조·공기압축기 필요로 고가.',
+      '<span class="kw">펌프직송방식(부스터)</span>: 고가·압력탱크 불필요, 건축 미관 유리하나 정전 시 급수 불가 및 정밀한 대수·회전수 제어 필요.'
+    ],
+    table: {
+      headers: ['구분', '수질오염', '급수압력', '단수 시 급수'],
+      rows: [
+        ['수도직결', '가장 적음', '본관 압력 의존', '불가'],
+        ['고가수조', '가장 큼', '일정함', '일정량 가능'],
+        ['압력수조', '보통', '변동 심함', '일부 가능'],
+        ['펌프직송', '적음', '제어에 따라 일정', '정전 시 불가']
+      ]
+    }
+  },
+  {
+    cat: '위생',
+    title: '트랩 봉수 파괴 원인과 통기관 종류',
+    items: [
+      '<span class="kw">봉수 깊이</span>: 일반적으로 <span class="kw">50 ~ 100mm</span> 유지. 너무 깊으면 유수 저항 증가로 통수능력 저하 및 침전물 퇴적.',
+      '<span class="kw">통기관으로 방지 가능</span>: <span class="kw">자기 사이펀</span>(만수 흘림, S트랩), <span class="kw">유인(유도) 사이펀</span>(상층 일시 낙하 흡출), <span class="kw">분출 작용</span>(하층부 역압).',
+      '<span class="kw">통기관으로 방지 불가</span>: <span class="kw">모세관 현상</span>(머리카락·실), <span class="kw">증발</span>(장기 미사용 → 기름 한 방울), 관성 작용. ※ <span class="kw">서어징(Surging)</span>은 급수관 현상으로 봉수 파괴와 무관!',
+      '<span class="kw">신정통기관</span>: 최상부 배수수평지관 접속부 위쪽으로 배수수직관을 그대로 연장해 대기 개방.',
+      '<span class="kw">루프(회로)통기관</span>: 최상류 기구 하류 수평지관에서 분기해 <span class="kw">2~8개</span> 기구 트랩을 공통 보호.',
+      '<span class="kw">결합통기관</span>: 배수수직관과 통기수직관을 연결해 압력 변화 완화 (고층 시 5개 층마다 설치).'
+    ]
+  },
+  {
+    cat: '위생',
+    title: '수격작용·크로스 커넥션·특수 포집기',
+    items: [
+      '<span class="kw">수격작용(Water Hammering)</span>: 수전·밸브 급폐쇄, 빠른 유속, 작은 관경, 높은 수압 시 발생. 방지책은 <span class="kw">공기실(Air Chamber)</span> 설치, 유속 저하, 관경 확대.',
+      '<span class="kw">크로스 커넥션</span>: 상수 계통과 비음료수 계통의 오접합 오염. 방지책은 <span class="kw">토수구 공간</span> 확보 및 <span class="kw">버큠 브레이커(역류방지기)</span> 설치.',
+      '<span class="kw">플러시 밸브(세정밸브)식 대변기</span>: 최저 필요수압 <span class="kw">0.07MPa(70kPa)</span>, 급수관경 25mm 이상. 연속사용 가능하나 세정소음이 크고 역류방지기 필수.',
+      '<span class="kw">특수 포집기</span>: 호텔·식당 주방(<span class="kw">그리스 트랩</span>), 세차장(<span class="kw">가솔린 트랩</span>), 치과·정형외과(<span class="kw">플라스터 트랩</span>), 이·미용실(<span class="kw">헤어 트랩</span>).'
+    ]
+  },
+  {
+    cat: '위생',
+    title: '급탕설비 및 오수정화조 핵심',
+    items: [
+      '<span class="kw">개별식 vs 중앙식 급탕</span>: 개별식은 배관 길이가 짧아 <span class="kw">열손실이 적고</span> 증설이 쉬우나 개소마다 가열기 공간 필요. 중앙식은 동시사용률 고려로 전체 용량 축소 가능.',
+      '<span class="kw">리버스 리턴(역환수) 배관</span>: 보일러에서 각 방열기까지의 왕복 배관 길이를 같게 해 <span class="kw">계통별 마찰저항과 유량 분배를 균등화</span>.',
+      '<span class="kw">팽창관·팽창탱크</span>: 가열 시 물의 체적 팽창과 이상 압력 상승을 도피시키는 안전장치. 도중에 <span class="kw">절대 밸브 설치 금지</span>.',
+      '<span class="kw">정화조 처리 순서</span>: 부패조(<span class="kw">혐기성균</span> 소화·침전) → 여과조 → 산화조(<span class="kw">호기성균</span> 산화) → 소독조.'
+    ]
+  },
+  {
+    cat: '공조',
+    title: '공기조화방식 분류 (전공기 vs 전수식)',
+    items: [
+      '<span class="kw">전공기방식</span>: 단일덕트(정풍량 CAV·변풍량 VAV), <span class="kw">이중덕트방식</span>, <span class="kw">멀티존유닛방식</span>. 중간기 외기냉방 유리, 실내 누수 우려 없으나 큰 <span class="kw">덕트 스페이스</span> 필요.',
+      '<span class="kw">이중덕트방식</span>: 냉풍·온풍 2개 덕트를 혼합상자에서 섞어 공급. 개별 존 제어는 좋으나 <span class="kw">혼합손실로 에너지 소비가 가장 큼</span>.',
+      '<span class="kw">변풍량 단일덕트(VAV)</span>: 송풍 온도는 일정하게 두고 부하에 따라 <span class="kw">송풍량을 조절</span>. 대표적 에너지 절약형이나 저부하 시 환기 부족 우려.',
+      '<span class="kw">팬코일 유닛방식(전수식)</span>: 각 실 유닛에서 개별제어가 쉽고 <span class="kw">덕트 샤프트가 불필요</span>하나, 실내 <span class="kw">누수 우려</span> 및 외기 도입량 부족으로 공기 오염 가능.'
+    ]
+  },
+  {
+    cat: '공조',
+    title: '습공기선도 상태변화 & 냉동·보일러',
+    items: [
+      '<span class="kw">습공기 단순 가열 시</span>: 건구온도·습구온도·엔탈피·비체적은 증가, <span class="kw">상대습도는 감소</span>, <span class="kw">절대습도(및 노점온도)는 불변</span>.',
+      '<span class="kw">흡수식 냉동기</span>: 압축기 대신 <span class="kw">열에너지(증기·고온수)</span> 구동. 구성은 <span class="kw">증발기 → 흡수기 → 발생기(재생기) → 응축기</span> (냉매: 물, 흡수제: LiBr).',
+      '<span class="kw">증기난방 vs 온수난방</span>: 증기난방은 잠열 이용으로 <span class="kw">예열시간이 짧고</span> 방열면적이 작으나 스팀해머(소음) 및 부하 조절 곤란.',
+      '<span class="kw">바닥복사난방</span>: 쾌감도가 높고 바닥 이용도가 우수하며 천장고가 높은 실에도 적합하나, <span class="kw">열용량이 커서 간헐난방에 부적합</span>.',
+      '<span class="kw">하트포드(Hartford) 접속</span>: 증기보일러 환수관 파손 시에도 보일러 내 <span class="kw">안전수위를 확보</span>하기 위한 밸런스관 연결법.'
+    ]
+  },
+  {
+    cat: '전기소방',
+    title: '전기·배선·조명 핵심 이론',
+    items: [
+      '<span class="kw">간선 설계 순서</span>: 부하용량 산정 → 전기방식 결정 → 배선방법 선정 → 전선 굵기 결정.',
+      '<span class="kw">전선 굵기 결정 3요소</span>: <span class="kw">허용전류</span>, <span class="kw">전압강하</span>, <span class="kw">기계적 강도</span> (배선방식은 해당 안 됨).',
+      '<span class="kw">플로어 덕트 배선</span>: 건조한 콘크리트 바닥면에 매입해 사무소 빌딩의 강·약전 동시 배선에 사용.',
+      '<span class="kw">조명 단위 및 방식</span>: 광속(lm), 조도(lx), 광도(cd), 휘도(cd/m²). <span class="kw">간접조명</span>은 천장·윗벽 반사(90~100%)로 눈부심이 적고 조도가 균일하나 조명률이 낮음.',
+      '<span class="kw">저압나트륨램프</span>: 효율이 가장 높으나 등황색 단색광으로 색채 식별이 어려워 <span class="kw">터널 조명</span>에 주로 사용.'
+    ]
+  },
+  {
+    cat: '전기소방',
+    title: '소방·피뢰·가스설비 핵심 기준',
+    items: [
+      '<span class="kw">감지기 구분</span>: 주위 온도상승률 이상 시 작동(<span class="kw">차동식</span>), 일정 온도 이상 시 작동(<span class="kw">정온식</span> - 보일러실·주방), 연기 입자 감지(<span class="kw">이온화식·광전식</span>).',
+      '<span class="kw">소화설비 방수 기준</span>: 옥내소화전(<span class="kw">0.17MPa, 130L/min</span>, 수평거리 25m), 옥외소화전(<span class="kw">0.25MPa, 350L/min</span>), 스프링클러(0.1MPa, 80L/min).',
+      '<span class="kw">스프링클러 배관</span>: 수원 → 급수배관 → <span class="kw">주배관(수직관)</span> → <span class="kw">교차배관</span> → <span class="kw">가지배관(헤드 부착)</span>.',
+      '<span class="kw">피뢰침 보호각</span>: 일반 건축물 <span class="kw">60° 이하</span>, 위험물 저장 및 처리시설 <span class="kw">45° 이하</span>.',
+      '<span class="kw">LPG vs LNG</span>: LPG(프로판·부탄)는 <span class="kw">공기보다 무거워</span> 경보기를 바닥 위 30cm에 설치, 보관온도 <span class="kw">40℃ 이하</span>. LNG(메탄)는 공기보다 가벼워 천장 아래 30cm 설치. 중압 범위는 <span class="kw">0.1MPa 이상 1.0MPa 미만</span>.'
+    ]
+  }
+];
+
+// ==================== 2. 기출 원형 문제은행 (85문항) ====================
+const QUESTIONS_DB = [
+  { id: 1, cat: '위생', freq: 6, src: '21-1 / 21-3 / 24-3', q: '급수방식 중 고가수조 방식에 대한 설명으로 옳지 않은 것은?', opts: ['저수 시간이 길어지면 수질이 나빠지기 쉽다.', '대규모의 급수 수요에 쉽게 대응할 수 있다.', '단수 시에도 일정량의 급수를 계속할 수 있다.', '급수 공급압력의 변화가 심하고 취급이 까다롭다.', '일반적으로 하향급수 배관방식을 사용한다.'], ans: 3, exp: '고가수조방식은 탱크의 수위(낙차)를 이용하므로 급수 공급압력이 일정하고 취급이 용이합니다. 압력 변화가 심한 것은 압력탱크 방식입니다.' },
+  { id: 2, cat: '위생', freq: 5, src: '21-2 / 22-2 / 23-1', q: '각종 급수방식에 관한 설명으로 옳은 것은?', opts: ['수도직결방식은 수질 오염의 가능성이 가장 높다.', '압력수조방식은 급수압력이 일정하다는 장점이 있다.', '탱크가 없는 부스터(펌프직송) 방식은 정밀한 제어가 필요하며 정전 시 급수가 불가능하다.', '고가수조방식은 수질오염성이 가장 낮은 방식이다.', '수도직결방식은 고층건물에 주로 사용된다.'], ans: 2, exp: '펌프직송방식(부스터 방식)은 고가수조나 압력탱크 없이 펌프 회전수·대수 제어를 통해 직송하므로 정밀한 제어가 필요하며, 정전 시 급수가 불가능합니다.' },
+  { id: 3, cat: '위생', freq: 4, src: '24-2 / 25-3', q: '초고층 건물에서 급수압력의 균등화를 위해 조닝(Zoning)을 할 때, 고가수조를 설치하는 경우의 조닝 방식에 속하지 않는 것은?', opts: ['중간수조방식', '감압밸브방식', '펌프분리방식', '중간수조·감압밸브 병용방식', '수조 위치에 따른 계통 분리방식'], ans: 2, exp: '고가수조 조닝에는 중간수조방식, 감압밸브방식, 중간수조·감압밸브 병용방식 등이 있습니다. 펌프분리방식은 부스터(펌프직송) 방식의 조닝에 해당합니다.' },
+  { id: 4, cat: '위생', freq: 6, src: '21-1 / 22-2 / 24-1', q: '다음 중 배수트랩의 봉수 파괴 원인에 해당하지 않는 것은?', opts: ['자기 사이펀 작용', '유도(유인) 사이펀 작용', '증발 현상', '서어징(Surging) 현상', '모세관 현상'], ans: 3, exp: '서어징(Surging) 현상은 급수관 내 압력이 갑자기 높아져 기포가 녹아들며 소음·충격을 일으키는 현상으로, 배수트랩 봉수 파괴 원인이 아닙니다.' },
+  { id: 5, cat: '위생', freq: 4, src: '23-2 / 24-1', q: '다음 중 통기관을 설치하여도 트랩의 봉수 파괴를 막을 수 없는 것은?', opts: ['분출작용에 의한 봉수파괴', '자기 사이펀에 의한 봉수파괴', '유도 사이펀에 의한 봉수파괴', '모세관 현상에 의한 봉수파괴', '배수수직관 내 압력변화에 의한 봉수파괴'], ans: 3, exp: '통기관은 관내 압력변화로 인한 자기 사이펀, 유도 사이펀, 분출 작용을 방지하지만, 트랩에 낀 머리카락·실 등에 의한 모세관 현상이나 증발은 막을 수 없습니다.' },
+  { id: 6, cat: '위생', freq: 4, src: '21-3 / 22-1 / 23-1', q: '배수트랩에 관한 설명으로 옳지 않은 것은?', opts: ['유효 봉수깊이가 너무 낮으면 봉수를 손실하기 쉽다.', '유효 봉수깊이는 일반적으로 50mm 이상 100mm 이하이다.', '배수관 계통의 환기를 도모하여 관내를 청결하게 유지하는 역할을 한다.', '유효 봉수깊이가 너무 크면 유수의 저항이 증가되어 통수능력이 감소된다.', '트랩 내 침전물이 쌓이면 막힘의 원인이 된다.'], ans: 2, exp: '배수관 계통의 환기를 도모하는 것은 통기관의 역할이며, 배수트랩은 배수관 내 유해가스나 악취가 실내로 침입하는 것을 방지하는 기구입니다.' },
+  { id: 7, cat: '위생', freq: 5, src: '21-3 / 23-3 / 24-2', q: '최상부의 배수수평관이 배수수직관에 접속된 위치보다도 더욱 위로 배수수직관을 끌어올려 대기 중에 개구하여 통기관으로 사용하는 것은?', opts: ['각개통기관', '신정통기관', '루프통기관', '결합통기관', '도피통기관'], ans: 1, exp: '신정통기관은 배수수직관 상부를 그대로 연장하여 지붕 위 대기 중에 개방하는 가장 단순하고 경제적인 통기관입니다.' },
+  { id: 8, cat: '위생', freq: 4, src: '22-3 / 25-1 / 25-2', q: '루프통기관(회로통기관)에 관한 설명으로 옳지 않은 것은?', opts: ['2개 이상의 기구트랩을 공통으로 보호하기 위해 설치한다.', '최상류 기구의 바로 하류 배수수평지관에서 분기한다.', '1개의 루프통기관에 접속해 통기할 수 있는 최대 기구 수는 8개 이하이다.', '각 위생기구 트랩마다 개별적으로 설치하여 가장 안정도가 높은 방식이다.', '통기수직관과 최상류 기구까지의 연장 길이는 7.5m 이내로 한다.'], ans: 3, exp: '위생기구 트랩마다 개별적으로 설치하는 것은 각개통기관입니다. 루프통기관은 2~8개의 기구를 하나의 통기관으로 공통 보호합니다.' },
+  { id: 9, cat: '위생', freq: 4, src: '21-3 / 22-1 / 23-1', q: '통기 배관에 관한 설명으로 옳지 않은 것은?', opts: ['각개통기방식의 경우 반드시 통기수직관을 설치한다.', '통기수직관과 빗물수직관은 겸용하는 것이 경제적이며 이상적이다.', '배수수직관의 상부는 연장하여 신정통기관으로 사용한다.', '통기수직관의 하부는 최저위치의 배수수평지관보다 낮은 위치에서 배수수직관에 접속한다.', '통기관을 수평으로 배관할 때는 최고 위치 기구의 오버플로우면보다 150mm 이상 높게 배관한다.'], ans: 1, exp: '빗물수직관에 다량의 빗물이 흐를 때 통기 기능을 상실하고 역류할 위험이 있으므로 통기수직관과 빗물수직관은 절대 겸용하지 않습니다.' },
+  { id: 10, cat: '위생', freq: 4, src: '21-1 / 22-2 / 24-3', q: '급수배관 계통에서 수격작용(Water Hammering)의 발생 원인 및 방지책으로 옳지 않은 것은?', opts: ['수전이나 밸브를 갑자기 급폐쇄할 때 발생한다.', '관내 유속이 빠르거나 관경이 작을 때 발생하기 쉽다.', '수전 근처에 공기실(Air Chamber)을 설치해 방지한다.', '관경을 축소하고 유속을 빠르게 하여 방지한다.', '워터해머 방지기를 부착하여 충격을 흡수한다.'], ans: 3, exp: '수격작용을 방지하려면 관경을 크게 하고 관내 유속을 느리게 해야 합니다.' },
+  { id: 11, cat: '위생', freq: 4, src: '21-1 / 22-1 / 23-1', q: '플러시 밸브(세정밸브)식 대변기에 관한 설명으로 옳지 않은 것은?', opts: ['접속 급수관경이 25mm 이상 필요하다.', '최저 필요수압을 0.07MPa(70kPa) 이상 확보해야 한다.', '세정소음이 작으나 대변기의 연속사용이 불가능하다.', '일반 가정용으로는 거의 사용하지 않고 공공건물에 적합하다.', '역사이펀 방지를 위해 버큠 브레이커(진공방지기)를 설치해야 한다.'], ans: 2, exp: '세정밸브식 대변기는 탱크에 물이 차기를 기다릴 필요가 없어 연속사용이 가능하지만, 세정소음이 큰 것이 단점입니다.' },
+  { id: 12, cat: '위생', freq: 4, src: '21-2 / 22-2 / 24-3', q: '대변기 세정방식 중 바닥으로부터 1.6m 이상 높은 위치에 탱크를 설치하고, 낙차에 의한 수압으로 세정하는 방식은?', opts: ['로 탱크식', '하이 탱크식', '플러시 밸브식', '사이폰 제트식', '세락식'], ans: 1, exp: '하이 탱크식은 바닥으로부터 1.6m 이상(표준 1.9m) 높이에 탱크를 설치해 위치에너지(낙차)로 세척하는 방식입니다.' },
+  { id: 13, cat: '위생', freq: 3, src: '21-2 / 25-1', q: '호텔 주방이나 레스토랑의 조리실 등에서 배출되는 배수 중의 유지분(기름기)을 포집하기 위해 사용하는 것은?', opts: ['샌드 포집기', '가솔린 포집기', '그리스 포집기', '플라스터 포집기', '헤어 포집기'], ans: 2, exp: '그리스 포집기(트랩)는 주방 배수 중의 유지분을 분리·포집하여 배수관이 막히는 것을 방지합니다.' },
+  { id: 14, cat: '위생', freq: 4, src: '21-1 / 21-3 / 23-1', q: '급탕설비 중 개별식(국소식) 급탕법에 관한 설명으로 옳지 않은 것은?', opts: ['용도에 따라 필요한 개소에서 필요한 온도의 탕을 쉽게 얻을 수 있다.', '건물 완공 후에도 급탕 개소의 증설이 비교적 쉽다.', '급탕개소마다 가열기의 설치 스페이스가 필요하다.', '배관길이가 짧으나 배관 중의 열손실이 크다.', '소규모 주택이나 급탕 개소가 적은 건물에 적합하다.'], ans: 3, exp: '개별식 급탕법은 급탕 개소 바로 옆에 가열기를 두므로 배관길이가 짧아 배관 중 열손실이 적습니다.' },
+  { id: 15, cat: '위생', freq: 4, src: '22-3 / 24-2 / 25-3', q: '리버스 리턴(Reverse-Return, 역환수) 배관방식에 관한 설명으로 옳은 것은?', opts: ['증기난방 설비의 응축수 회수에 주로 이용된다.', '계통별로 마찰저항을 균등하게 하여 유량 분배를 균일화하는 배관방식이다.', '배관의 온도변화에 따른 열신축을 흡수하기 위한 배관방식이다.', '배관 길이가 짧아져 초기 설비비가 가장 저렴한 방식이다.', '밀도차에 의한 자연순환만을 위해 사용하는 방식이다.'], ans: 1, exp: '리버스 리턴 배관은 보일러에서 각 방열기까지의 왕복 배관 길이를 동일하게 맞춰 마찰저항과 유량 분배를 균등하게 하는 방식입니다.' },
+  { id: 16, cat: '위생', freq: 3, src: '22-2 / 22-3', q: '급탕설비의 안전장치 중 보일러, 저탕조 등 밀폐 가열장치 내의 압력상승을 도피시키기 위해 설치하는 것은?', opts: ['팽창밸브', '용해전', '신축이음', '팽창관', '체크밸브'], ans: 3, exp: '팽창관은 가열 시 물의 체적 팽창으로 인한 이상 압력 상승을 도피시키는 안전장치로, 도중에 밸브를 달아서는 안 됩니다.' },
+  { id: 17, cat: '위생', freq: 4, src: '21-2 / 24-1', q: '배관에 있어서 2개 이상의 엘보를 사용하여 이음부의 나사 회전을 이용해서 배관의 신축을 흡수하는 신축이음쇠는?', opts: ['플랜지형', '벨로우즈형', '스위블형', '슬리브형', '루프형'], ans: 2, exp: '스위블형 신축이음쇠는 2개 이상의 엘보를 조합해 나사 회전으로 배관의 신축을 흡수하며 주로 방열기 주위에 사용됩니다.' },
+  { id: 18, cat: '위생', freq: 3, src: '24-2', q: '관로를 전개하거나 전폐할 목적으로 사용되며, 밸브를 완전히 열면 배관경과 밸브 구경이 동일해 유체 저항이 가장 적은 밸브는?', opts: ['체크밸브', '앵글밸브', '글로브밸브', '게이트밸브', '감압밸브'], ans: 3, exp: '게이트밸브(슬루스 밸브)는 유체 통로가 직선형이라 전개 시 유체 마찰저항 손실이 가장 적습니다.' },
+  { id: 19, cat: '위생', freq: 4, src: '22-1 / 22-3 / 25-2', q: '부패탱크식 오수정화조에서 유입된 오수를 혐기성균의 작용에 의해 소화·침전시키는 곳은?', opts: ['부패조', '여과조', '산화조', '소독조', '폭기조'], ans: 0, exp: '부패조에서는 혐기성균이 유기물을 분해(소화)하고 침전시키며, 산화조에서는 호기성균이 산화를 촉진합니다.' },
+  { id: 20, cat: '위생', freq: 3, src: '23-2', q: '펌프에서 공동현상(Cavitation)을 방지하기 위한 방법으로 가장 적절한 것은?', opts: ['흡입양정을 낮춘다.', '토출양정을 낮춘다.', '흡입관의 마찰손실수두를 크게 한다.', '흡입관의 관경을 가늘게 한다.', '펌프의 회전수를 규정치 이상으로 높인다.'], ans: 0, exp: '공동현상을 방지하려면 흡입양정을 낮추고, 흡입관경을 크게 하며, 펌프 설치 위치를 낮춰 흡입구 압력이 포화증기압 이상으로 유지되게 합니다.' },
+  { id: 21, cat: '위생', freq: 3, src: '25-3', q: '급수설비에서 크로스 커넥션(Cross Connection)에 따른 수질오염을 방지하기 위한 방법으로 가장 적절한 것은?', opts: ['고가수조의 용량을 크게 한다.', '차광성 FRP 재질의 탱크를 설치한다.', '급수관의 유속을 빠르게 유지한다.', '각 계통마다 배관을 색깔별로 구분하여 오접합을 방지한다.', '감압밸브를 2중으로 설치한다.'], ans: 3, exp: '크로스 커넥션은 상수 배관과 다른 계통 배관이 잘못 연결되어 오염되는 현상이므로 계통별 배관 색상 구분 및 토수구 공간·역류방지기 설치로 예방합니다.' },
+  { id: 22, cat: '위생', freq: 3, src: '23-3', q: '위생설비에 설치되는 저수 및 고가탱크에 관한 설명으로 옳지 않은 것은?', opts: ['상수 탱크의 천장·바닥 또는 주변 벽은 건축물의 구조 부분과 겸용하도록 한다.', '상수 탱크에 설치하는 뚜껑은 유효안지름 1000mm 이상의 것으로 한다.', '상수관 이외의 관은 상수용 탱크를 관통하거나 상부를 횡단해서는 안 된다.', '청소 시 급수에 지장이 없도록 분할 설치하거나 칸막이를 설치한다.', '유해물질 침입을 막기 위해 건물 구조체와 분리된 독립 탱크로 설치한다.'], ans: 0, exp: '건축물 구조체(슬래브·벽체)를 탱크 벽면과 겸용하면 균열을 통한 오수 침투로 수질이 오염되므로 반드시 구조체와 분리하여 설치해야 합니다.' },
+
+  // --- 공기조화·냉동·난방·열원설비 ---
+  { id: 23, cat: '공조', freq: 7, src: '21-1 / 23-1 / 24-3', q: '공기조화방식 중 팬코일 유닛(FCU) 방식에 대한 설명으로 옳지 않은 것은?', opts: ['외기량이 부족하여 실내공기의 오염 가능성이 높다.', '중앙기계실의 면적이 작아도 된다.', '덕트 샤프트와 스페이스가 반드시 필요하다.', '각 실의 유닛은 수동으로도 제어할 수 있고 개별제어가 쉽다.', '실내에 수배관이 배치되므로 누수의 우려가 있다.'], ans: 2, exp: '팬코일 유닛 방식은 전수식(또는 공기·수식)으로 덕트 없이 냉·온수 배관만으로 공조가 가능하므로 덕트 샤프트와 스페이스가 불필요하거나 매우 작습니다.' },
+  { id: 24, cat: '공조', freq: 6, src: '21-3 / 24-1 / 25-2', q: '다음의 공기조화방식 중 전공기 방식에 속하지 않는 것은?', opts: ['단일덕트 정풍량 방식', '단일덕트 변풍량 방식', '이중덕트 방식', '멀티존 유닛 방식', '팬코일 유닛 방식'], ans: 4, exp: '팬코일 유닛(FCU) 방식은 냉수·온수를 열매로 사용하는 전수식(또는 외기덕트 병용 시 공기·수식)입니다.' },
+  { id: 25, cat: '공조', freq: 5, src: '22-1 / 23-2 / 23-3', q: '공기조화방식 중 2중덕트방식에 관한 설명으로 옳지 않은 것은?', opts: ['전공기방식의 특성이 있다.', '혼합상자에서 소음과 진동이 생긴다.', '냉·온풍을 혼합 사용하므로 에너지 절감효과가 크다.', '부하특성이 다른 다수의 실이나 존에도 적용할 수 있다.', '덕트가 2개 계통이므로 덕트 스페이스가 넓게 필요하다.'], ans: 2, exp: '2중덕트방식은 냉풍과 온풍을 혼합상자에서 섞어 공급하므로 냉·온풍 혼합손실이 발생해 에너지 소비가 가장 큰 방식입니다.' },
+  { id: 26, cat: '공조', freq: 5, src: '21-2 / 22-2 / 25-3', q: '송풍 온도를 일정하게 하고 공조 대상실의 부하 변동에 따라 송풍량을 변경해 대응하는 에너지 절약형 공기조화방식은?', opts: ['이중덕트 방식', '멀티존 유닛 방식', '단일덕트 정풍량(CAV) 방식', '단일덕트 변풍량(VAV) 방식', '유인유닛 방식'], ans: 3, exp: '단일덕트 변풍량(VAV) 방식은 취출 온도를 일정하게 유지하고 실내 부하 변동에 따라 송풍량을 조절해 반송동력을 줄이는 대표적 에너지 절약 방식입니다.' },
+  { id: 27, cat: '공조', freq: 7, src: '21-3 / 23-3 / 25-1', q: '습공기선도 상에서 별도의 수분 증가 및 감소 없이 공기를 단순 가열할 경우 변화하지 않는 상태값은?', opts: ['건구온도', '습구온도', '상대습도', '절대습도', '엔탈피'], ans: 3, exp: '습공기를 가습·감습 없이 가열하면 건구온도·습구온도·엔탈피·비체적은 증가하고 상대습도는 감소하지만, 절대습도와 노점온도는 변하지 않습니다.' },
+  { id: 28, cat: '공조', freq: 3, src: '21-1 / 22-2', q: '습공기의 건구온도와 습구온도를 알 때 습공기선도를 사용하여 구할 수 있는 것이 아닌 것은?', opts: ['습공기의 엔탈피', '습공기의 상대습도', '습공기의 기류 속도', '습공기의 절대습도', '습공기의 비체적'], ans: 2, exp: '습공기선도는 정지된 표준대기압 공기의 온·습도 및 열적 상태량(건구/습구/노점온도, 절대/상대습도, 엔탈피, 비체적, 현열비)만 나타내며 기류 속도는 알 수 없습니다.' },
+  { id: 29, cat: '공조', freq: 3, src: '24-1 / 24-2', q: '덕트(Duct)설비에 관한 설명으로 옳은 것은?', opts: ['정방형 덕트는 관마찰저항이 가장 작다.', '고속덕트의 단면은 보통 장방형으로 한다.', '스플릿 댐퍼는 분기부에 설치하여 풍량조절용으로 사용된다.', '버터플라이 댐퍼는 대형 덕트의 개폐용으로 주로 사용된다.', '등마찰법은 각 취출구까지의 전압력 손실이 같아지도록 결정하는 방법이다.'], ans: 2, exp: '원형 덕트가 마찰저항이 가장 작아 고속덕트에 쓰이며, 버터플라이 댐퍼는 소형 덕트 개폐용입니다. 스플릿 댐퍼는 덕트 분기부의 풍량 조절에 쓰입니다.' },
+  { id: 30, cat: '공조', freq: 3, src: '23-2 / 25-1', q: '환기방식에 관한 설명으로 옳지 않은 것은?', opts: ['기계환기는 환기풍량의 제어가 가능하다.', '자연환기는 외기의 풍속, 풍향 및 온도에 의해 영향을 받는다.', '강제급기와 자연배기의 조합(제2종 환기)은 화장실, 욕실 등의 환기에 주로 사용된다.', '제1종 환기는 강제급기와 강제배기를 병용하는 방식으로 실내 압력 조절이 용이하다.', '전열교환기 배기계통에는 악취나 유해가스가 심한 배기를 사용하지 않는다.'], ans: 2, exp: '화장실, 욕실, 주방 등 악취나 습기가 발생하는 곳은 실내를 부압으로 유지하기 위해 자연급기+강제배기인 제3종 환기를 사용합니다. 제2종 환기는 클린룸·무균실 등에 씁니다.' },
+  { id: 31, cat: '공조', freq: 5, src: '21-1 / 23-3 / 25-2', q: '증기난방에 관한 설명으로 옳지 않은 것은?', opts: ['온수난방에 비해 방열기의 방열면적이 작다.', '운전 시 증기해머(Steam Hammer)로 인한 소음을 일으키기 쉽다.', '온수난방에 비해 한랭지에서 동결의 우려가 적다.', '온수난방에 비해 열용량이 크므로 예열시간이 길다.', '증기의 잠열을 이용하므로 열 운반능력이 크다.'], ans: 3, exp: '증기난방은 열용량이 작아 온수난방에 비해 예열시간이 짧고 증기 순환이 빠르므로 간헐난방에 적합합니다.' },
+  { id: 32, cat: '공조', freq: 5, src: '21-3 / 22-1 / 22-3', q: '바닥복사난방에 관한 설명으로 옳지 않은 것은?', opts: ['복사열에 의해 난방하므로 쾌감도가 높다.', '열용량이 작기 때문에 간헐난방에 적합하다.', '천장고가 높은 곳에서도 난방감을 얻을 수 있다.', '실내에 방열기를 설치하지 않으므로 바닥면의 이용도가 높다.', '배관이 매입되므로 하자 발견과 보수가 어렵다.'], ans: 1, exp: '바닥복사난방은 콘크리트 구조체를 가열하므로 열용량이 커서 예열시간이 길고 방열량 조절이 느려 간헐난방에는 부적합합니다.' },
+  { id: 33, cat: '공조', freq: 4, src: '22-1 / 23-1 / 24-3', q: '보일러 주변 배관을 하트포드(Hartford) 접속법으로 시공하는 가장 주된 이유는?', opts: ['배관 내 소음을 방지하기 위해서', '보일러의 연소 효율을 증가시키기 위해서', '보일러 내 스케일(Scale)을 방지하기 위해서', '보일러 내의 안전수위를 확보하기 위해서', '증기 트랩의 작동을 원활하게 하기 위해서'], ans: 3, exp: '하트포드 접속법은 증기주관과 환수주관 사이에 밸런스관을 연결해 환수관이 파손되더라도 보일러 수면이 안전저수면 이하로 내려가지 않도록 보호합니다.' },
+  { id: 34, cat: '공조', freq: 4, src: '22-2 / 23-3 / 24-1', q: '보일러의 출력표시 중 난방부하와 급탕부하만을 합한 용량으로 표시되는 것은?', opts: ['정미출력', '상용출력', '정격출력', '과부하출력', '정격입력'], ans: 0, exp: '정미출력(방열기용량) = 난방부하 + 급탕부하, 상용출력 = 정미출력 + 배관손실, 정격출력 = 상용출력 + 예열부하입니다.' },
+  { id: 35, cat: '공조', freq: 4, src: '22-1 / 23-2 / 24-2', q: '수관식 보일러에 관한 설명으로 옳지 않은 것은?', opts: ['지역난방이나 대형 건물에 사용이 가능하다.', '예열시간이 짧고 열효율이 좋다.', '부하변동에 대한 추종성이 높다.', '연관식 보일러보다 사용압력은 낮으나 설치면적이 작다.', '고압·대용량 증기 발생에 적합하나 수처리가 복잡하다.'], ans: 3, exp: '수관식 보일러는 전열면적이 넓어 연관식 보일러보다 사용압력이 높고(1.0MPa 이상) 증기 발생이 빠릅니다.' },
+  { id: 36, cat: '공조', freq: 4, src: '22-3 / 24-1 / 25-3', q: '다음 중 증기 압축식 냉동기에 속하지 않는 것은?', opts: ['터보식 냉동기', '왕복동식 냉동기', '스크류식 냉동기', '흡수식 냉동기', '로터리식 냉동기'], ans: 3, exp: '흡수식 냉동기는 기계적 압축기 대신 열에너지(증기·온수)와 흡수액(LiBr)을 이용해 냉동 사이클을 구성하는 열구동 냉동기입니다.' },
+  { id: 37, cat: '공조', freq: 3, src: '25-3', q: '공기조화설비에 관한 설명으로 옳지 않은 것은?', opts: ['변풍량방식은 정풍량방식에 비해 부하변동에 대한 제어응답이 빠르다.', '필요 축열량이 같은 경우 빙축열방식은 수축열방식에 비해 축열조 크기가 작다.', '흡수식 냉동기는 크게 증발기, 압축기, 발생기, 응축기의 4개 부문으로 구성되어 있다.', '팬코일 유닛 방식에서 각 실의 유닛은 개별 제어가 쉽다.', '전열교환기는 배기와 도입 외기 사이의 현열과 잠열을 동시에 회수한다.'], ans: 2, exp: '흡수식 냉동기에는 압축기가 없으며, 증발기 - 흡수기 - 발생기(재생기) - 응축기의 4개 부문으로 구성됩니다.' },
+
+  // --- 전기·조명·소방·가스설비 ---
+  { id: 38, cat: '전기소방', freq: 4, src: '21-1 / 23-1', q: '전기설비에서 간선설계 순서로서 옳은 것은?', opts: ['전선굵기 결정 → 배선방법 선정 → 부하용량 산정 → 전기방식 결정', '부하용량 산정 → 전기방식 결정 → 배선방법 선정 → 전선굵기 결정', '배선방법 선정 → 전선굵기 결정 → 전기방식 결정 → 부하용량 산정', '전기방식 결정 → 배선방법 선정 → 전선굵기 결정 → 부하용량 산정', '부하용량 산정 → 전선굵기 결정 → 전기방식 결정 → 배선방법 선정'], ans: 1, exp: '간선 설계는 먼저 부하용량을 산정한 후, 전기방식을 결정하고, 배선방법을 선정한 다음 마지막으로 전선의 굵기를 결정합니다.' },
+  { id: 39, cat: '전기소방', freq: 4, src: '22-1 / 23-2 / 24-2', q: '옥내배선에서 간선(전선)의 굵기 결정 3요소에 속하지 않는 것은?', opts: ['전압 강하', '배선 방식', '기계적 강도', '전선의 허용전류', '안전전류'], ans: 1, exp: '전선 굵기 결정의 3대 조건은 허용전류(안전전류), 전압강하, 기계적 강도입니다.' },
+  { id: 40, cat: '전기소방', freq: 4, src: '23-3 / 24-1 / 25-3', q: '전기설비용 시설공간(실)에 관한 설명으로 옳지 않은 것은?', opts: ['발전기실은 변전실과 인접하도록 배치한다.', '중앙감시실은 일반적으로 방재센터와 겸하도록 한다.', '전기샤프트는 각 층에서 가능한 한 공급대상의 중심에 위치하도록 한다.', '주요 기기에 대한 반입·반출 통로를 확보하되, 외부로 직접 출입할 수 있는 반출입구를 설치하여서는 안 된다.', '변전실은 부하의 중심에 가깝고 침수 우려가 없는 곳에 둔다.'], ans: 3, exp: '변압기나 발전기 등 중량 기기의 반입·반출과 교체를 위해 반드시 외부로 직접 연결되는 반출입구를 확보해야 합니다.' },
+  { id: 41, cat: '전기소방', freq: 3, src: '22-2 / 23-2', q: '옥내의 은폐장소로서 건조한 콘크리트 바닥면에 매입 사용되며, 사무용 빌딩의 강·약전 동시 배선에 채용되는 배선방법은?', opts: ['버스덕트 배선', '금속몰드 배선', '금속덕트 배선', '플로어덕트 배선', '애자사용 배선'], ans: 3, exp: '플로어덕트 배선은 콘크리트 바닥 슬래브 내부에 매입하여 사무실 책상 배치 변경 시 전원·통신선 인출이 용이하도록 한 방식입니다.' },
+  { id: 42, cat: '전기소방', freq: 4, src: '21-1 / 23-3 / 24-3', q: '조명방식 중 간접조명방식에 관한 설명으로 옳지 않은 것은?', opts: ['확산성이 낮고 균일한 조도를 얻기 어렵다.', '발산광속 중 상향광속이 90~100% 정도이다.', '눈부심이 적고 강한 음영이 없어 부드럽다.', '천장이나 윗벽 부분이 광원의 역할을 하므로 실내 반사율의 영향이 크다.', '조명률이 낮아 경제성보다는 분위기를 중시하는 장소에 적합하다.'], ans: 0, exp: '간접조명은 천장과 벽면의 넓은 반사면을 이용하므로 확산성이 매우 높고 피조면 전체에 균일한 조도를 얻을 수 있습니다.' },
+  { id: 43, cat: '전기소방', freq: 3, src: '23-2 / 25-3', q: '다음 중 발광 효율이 가장 높지만 등황색의 단색광으로 색채의 식별이 곤란하므로 주로 터널 조명에 사용하는 광원은?', opts: ['형광램프', '고압수은램프', '저압나트륨램프', '메탈할라이드램프', '할로겐램프'], ans: 2, exp: '저압나트륨램프는 단색광(연색성 낮음)이라 물체의 색 구분이 어렵지만 효율이 가장 높아 고속도로·터널 조명에 쓰입니다.' },
+  { id: 44, cat: '전기소방', freq: 7, src: '21-2 / 22-2 / 25-2', q: '자동화재탐지설비의 감지기 중 주위 온도가 일정한 온도 이상이 되었을 때 작동하며, 보일러실·주방과 같이 다량의 열을 취급하는 곳에 적합한 감지기는?', opts: ['차동식 감지기', '정온식 감지기', '광전식 감지기', '이온화식 감지기', '보상식 감지기'], ans: 1, exp: '정온식 감지기는 주위 온도가 정해진 일정 온도 이상 도달 시 작동하므로 평상시 온도 변화가 심한 보일러실·주방 등에 적합합니다. (온도상승률 감지 = 차동식)' },
+  { id: 45, cat: '전기소방', freq: 6, src: '21-3 / 24-1 / 25-3', q: '스프링클러설비의 배관에 관한 설명으로 옳지 않은 것은?', opts: ['가지배관은 각 층을 수직으로 관통하는 수직배관이다.', '교차배관은 직접 또는 수직배관을 통하여 가지배관에 급수하는 배관이다.', '급수배관은 수원 및 옥외송수구로부터 스프링클러헤드에 급수하는 배관이다.', '신축배관은 가지배관과 스프링클러헤드를 연결하는 유연성을 가진 배관이다.', '가지배관에는 스프링클러헤드가 직접 설치되어 있다.'], ans: 0, exp: '각 층을 수직으로 관통하는 수직배관은 주배관(입상관)이며, 가지배관은 스프링클러헤드가 설치되어 있는 말단 배관입니다.' },
+  { id: 46, cat: '전기소방', freq: 4, src: '21-1 / 23-1', q: '다음의 소방시설 기준에 관한 설명 중 옳은 것은?', opts: ['옥내소화전의 방수압력은 0.17MPa 이상이고 방수량은 130L/min 이하이다.', '옥외소화전의 방수압력은 0.25MPa 이상이고 방수량은 300L/min 이상이다.', '스프링클러 헤드 1개의 방수량은 500L/min 이상이다.', '드렌처 설비 헤드 1개의 방수압력은 0.1MPa 이상이다.', '옥내소화전 방수구까지의 수평거리는 40m 이하이다.'], ans: 3, exp: '옥내소화전(0.17MPa, 130L/min 이상, 수평거리 25m), 옥외소화전(0.25MPa, 350L/min 이상), 스프링클러(0.1MPa, 80L/min 이상), 드렌처(0.1MPa, 80L/min 이상)입니다.' },
+  { id: 47, cat: '전기소방', freq: 5, src: '21-3 / 24-1 / 25-3', q: 'LPG(액화석유가스)와 LNG(액화천연가스)에 관한 설명으로 옳은 것은?', opts: ['LPG는 LNG보다 비중이 작아 공기보다 가볍다.', 'LNG의 주성분은 프로판과 부탄이다.', 'LPG의 가스누출경보기는 반드시 천장 아래 30cm 이내에 설치해야 한다.', 'LNG는 도시가스용으로 널리 사용되며 주성분은 메탄가스이다.', 'LPG 용기의 보관온도는 60℃ 이하로 유지한다.'], ans: 3, exp: 'LNG(도시가스)는 메탄(CH4)이 주성분으로 공기보다 가벼워 경보기를 천장 아래 30cm 이내에 설치하고, LPG는 공기보다 무거워 바닥 위 30cm 이내에 설치합니다.' },
+  { id: 48, cat: '전기소방', freq: 4, src: '23-2 / 23-3 / 25-1', q: '압력에 따른 도시가스의 분류에서 중압의 압력 범위로 옳은 것은?', opts: ['0.1MPa 이상 1.0MPa 미만', '0.1MPa 이상 10MPa 미만', '0.5MPa 이상 5.0MPa 미만', '0.5MPa 이상 10MPa 미만', '0.01MPa 이상 0.1MPa 미만'], ans: 0, exp: '도시가스 압력 구분: 저압(0.1MPa 미만), 중압(0.1MPa 이상 1.0MPa 미만), 고압(1.0MPa 이상).' },
+
+  // --- 추가 37문항 ---
+  { id: 49, cat: '위생', freq: 2, src: '21-1', q: '다음 중 중수도의 용도와 가장 관계가 먼 것은?', opts: ['수세식 변소용수', '조경용수', '살수용수', '주방 음용수', '냉각탑 보급수'], ans: 3, exp: '중수도는 사용한 수돗물을 재생 처리한 물로 잡용수(화장실 세정, 살수, 조경, 세차, 냉각수 등)로 사용하며 주방 음용수로는 사용하지 않습니다.' },
+  { id: 50, cat: '위생', freq: 2, src: '21-1', q: '초고층 건물에서 중간층에 중간수조를 설치하는 가장 주된 이유는?', opts: ['물탱크에서 물이 오염될 가능성을 낮추기 위해서', '정전 등으로 인한 단수를 막기 위하여', '저층부의 과대한 수압을 줄이기 위하여', '옥상층의 면적을 줄이기 위하여', '양수펌프의 대수를 줄이기 위하여'], ans: 2, exp: '초고층 건물은 수직 높이에 의한 수압차가 커서 최하층에 과대한 수압과 수격작용이 발생하므로 급수 조닝(중간수조 등)을 통해 저층부 수압을 적정 수준으로 낮춥니다.' },
+  { id: 51, cat: '위생', freq: 2, src: '21-2', q: '배수수직관 내의 압력변화를 방지 또는 완화하기 위해 배수수직관으로부터 분기·입상하여 통기수직관에 접속하는 통기관은?', opts: ['습식통기관', '신정통기관', '루프통기관', '결합통기관', '각개통기관'], ans: 3, exp: '결합통기관은 배수수직관과 통기수직관을 연결하여 배수수직관 내 압력 변동을 완화하는 통기관입니다.' },
+  { id: 52, cat: '위생', freq: 2, src: '21-3', q: '기구배수단위 산정의 기준이 되는 위생기구는?', opts: ['싱크', '세면기', '소변기', '대변기', '욕조'], ans: 1, exp: '세면기(배수관경 30mm, 평균배수량 28.5L/min)를 기구배수단위 1로 하여 다른 기구의 배수 부하를 산정합니다.' },
+  { id: 53, cat: '위생', freq: 2, src: '22-1', q: '급수설비의 수질오염 원인과 가장 거리가 먼 것은?', opts: ['워터 해머(수격작용)', '배관의 부식', '크로스 커넥션', '저수탱크의 정체수', '배수설비의 급수계통 역류'], ans: 0, exp: '워터 해머는 밸브 급폐쇄 등으로 인한 압력 충격·소음 현상이며 수질오염의 직접 원인이 아닙니다.' },
+  { id: 54, cat: '위생', freq: 2, src: '22-1', q: '급탕 배관 설계 및 시공상 주의점으로 옳지 않은 것은?', opts: ['상향배관인 경우 급탕관은 상향구배로 한다.', '급탕관의 최상부에는 공기빼기 장치를 설치한다.', '중앙식 급탕설비는 원칙적으로 자연순환방식으로 한다.', '관의 신축을 고려하여 벽 관통부에는 슬리브를 설치한다.', '복관식 배관을 채택해 수전을 열면 즉시 온수가 나오게 한다.'], ans: 2, exp: '중앙식 급탕설비는 배관 길이가 길어 순환이 느리므로 원칙적으로 순환펌프를 이용한 강제(기계)순환방식으로 합니다.' },
+  { id: 55, cat: '위생', freq: 2, src: '22-1', q: '배관 중의 모래, 쇠부스러기 등 이물질을 제거해 밸브·트랩·펌프 등의 기기를 보호하기 위해 설치하는 것은?', opts: ['볼탭', '부싱', '체크밸브', '스트레이너', '릴리프밸브'], ans: 3, exp: '스트레이너(Strainer)는 유체 속 이물질을 걸러내어 후단 기기 및 밸브의 파손을 방지합니다.' },
+  { id: 56, cat: '위생', freq: 2, src: '22-3', q: '배수배관에서 청소구(Clean Out)를 설치하여야 하는 위치로 옳지 않은 것은?', opts: ['배수 수직관의 최하부', '배수 수평주관 및 수평지관의 기점', '배수 수평주관과 옥외 배수관의 접속장소와 가까운 곳', '배수관이 30° 이상의 각도로 굽은 곳', '수평관 직선거리 15m(관경 100mm 이하) 이내마다'], ans: 3, exp: '청소구는 배관이 45° 이상의 각도로 구부러진 곳에 설치합니다.' },
+  { id: 57, cat: '위생', freq: 2, src: '23-2', q: '중앙식 급탕법 중 직접가열식에 관한 설명으로 옳지 않은 것은?', opts: ['대규모 급탕설비에는 비경제적이다.', '저탕조 내 가열코일이 필요하지 않다.', '보일러 내면의 스케일은 간접가열식보다 많이 생긴다.', '건물의 높이가 높을 경우라도 고압 보일러가 필요하지 않다.', '급탕용 보일러와 난방용 보일러를 각각 설치해야 한다.'], ans: 3, exp: '직접가열식은 급탕 계통의 수두압이 보일러에 직접 가해지므로 고층 건물에서는 고압 보일러가 필요합니다.' },
+  { id: 58, cat: '위생', freq: 2, src: '23-3', q: '일반적으로 지름이 큰 대형관에서 배관 조립이나 관의 교체를 손쉽게 할 목적으로 이용되는 이음 방식은?', opts: ['신축 이음', '용접 이음', '나사 이음', '플랜지 이음', '납땜 이음'], ans: 3, exp: '플랜지 이음은 관 끝에 플랜지를 붙여 볼트·너트로 체결하므로 대구경 배관의 조립 및 분해·교체가 용이합니다.' },
+  { id: 59, cat: '위생', freq: 2, src: '24-3', q: '오수정화조의 설치에 관한 설명으로 옳지 않은 것은?', opts: ['배수의 수위 변동에 의한 오수의 역류가 없도록 한다.', '건물로부터의 배수가 펌프로 유입될 수 있도록 높은 곳에 설치한다.', '환경 문제가 발생하지 않도록 건물로부터 멀리 설치하는 것이 좋다.', '주변의 공지는 녹화하는 것이 좋다.', '보수·청소가 용이한 위치에 맨홀을 둔다.'], ans: 1, exp: '정화조는 건물로부터의 배수가 자연유하(중력)로 원활히 유입되도록 배수관보다 낮은 위치에 설치해야 합니다.' },
+  { id: 60, cat: '위생', freq: 2, src: '25-2', q: '다음 중 저수조가 필요하고, 수전에서 압력변동이 크게 발생할 우려가 있는 급수방식은?', opts: ['수도직결방식', '고가탱크방식', '펌프직송방식', '압력탱크방식', '중간수조방식'], ans: 3, exp: '압력탱크방식은 탱크 내 공기 압력의 변화에 따라 급수하므로 수전에서의 압력변동이 가장 큽니다.' },
+  { id: 61, cat: '공조', freq: 2, src: '21-1', q: '다음 중 난방용 증기트랩이 아닌 것은?', opts: ['버킷 트랩(Bucket Trap)', '드럼 트랩(Drum Trap)', '플로트 트랩(Float Trap)', '벨로우즈 트랩(Bellows Trap)', '열동 트랩(Radiator Trap)'], ans: 1, exp: '드럼 트랩은 주방 싱크대나 욕실 등에 쓰이는 배수용 트랩이며, 나머지는 증기난방 배관의 응축수만 배출하는 증기트랩입니다.' },
+  { id: 62, cat: '공조', freq: 2, src: '21-2', q: '진공환수식 난방 장치에서 부득이 방열기보다 높은 곳에 환수관을 배관할 때 응축수를 끌어올리기 위해 사용하는 이음은?', opts: ['리프트 이음(Lift Fitting)', '볼 조인트', '루프형 이음', '슬리브형 이음', '유니언 이음'], ans: 0, exp: '리프트 이음은 진공환수식 난방에서 낮은 곳의 응축수를 높은 곳의 환수관으로 진공 흡인해 끌어올릴 때 사용합니다.' },
+  { id: 63, cat: '공조', freq: 2, src: '21-2', q: '다음 중 환기횟수에 대한 설명으로 가장 알맞은 것은?', opts: ['하루 동안의 환기량을 실의 용적으로 나눈 값이다.', '한 시간 동안의 환기량을 실의 용적으로 나눈 값이다.', '한 시간 동안에 창문을 여닫는 횟수를 의미한다.', '하루 동안에 공조기를 작동하는 횟수를 의미한다.', '실의 바닥면적을 환기량으로 나눈 값이다.'], ans: 1, exp: '환기횟수(n) = 시간당 환기량(Q) / 실의 용적(V) [회/h]입니다.' },
+  { id: 64, cat: '공조', freq: 2, src: '21-3', q: '온수난방에 관한 설명으로 옳지 않은 것은?', opts: ['강제 순환식은 중력 순환식보다 관경이 작아도 된다.', '중력 순환식 온수난방에서 방열기는 보일러보다 높은 장소에 설치한다.', '고온수 방식에서는 개방식 팽창탱크를 사용하며 밀폐식 팽창탱크는 사용할 수 없다.', '단관식 배관방식은 온수의 공급과 환수를 하나의 관으로 사용하는 방식이다.', '증기난방에 비해 열용량이 커서 실내 온도 변화가 적다.'], ans: 2, exp: '100℃ 이상의 고온수 난방에서는 물의 비등을 막기 위해 가압된 밀폐식 팽창탱크를 사용합니다. 개방식은 100℃ 미만 저온수용입니다.' },
+  { id: 65, cat: '공조', freq: 2, src: '22-1', q: '난방부하 계산 시 각 외벽을 통한 손실열량은 방위에 따른 방향계수로 보정하는데, 계수 값의 대소 관계가 옳은 것은?', opts: ['북 > 동·서 > 남', '북 > 남 > 동·서', '동 > 남·북 > 서', '남 > 북 > 동·서', '남 > 동·서 > 북'], ans: 0, exp: '방위계수는 북측(1.2) > 동·서측(1.1) > 남동·남서(1.05) > 남측(1.0) 순입니다.' },
+  { id: 66, cat: '공조', freq: 2, src: '22-2', q: '지역난방에 관한 설명으로 옳지 않은 것은?', opts: ['초기투자비는 싸지만 사용요금의 분배가 곤란하다.', '설비의 고도화에 따라 도시의 매연을 경감시킬 수 있다.', '각 건물의 설비면적을 줄이고 유효면적을 넓힐 수 있다.', '각 건물마다 보일러 시설을 할 필요가 없으나 배관 중의 열손실이 많다.', '열원 집중화로 운전 효율이 향상된다.'], ans: 0, exp: '지역난방은 대규모 열원 플랜트와 지하 배관망 구축으로 인해 초기 시설투자비가 매우 많이 듭니다.' },
+  { id: 67, cat: '공조', freq: 2, src: '22-2', q: '중앙난방방식을 직접난방과 간접난방으로 구분할 경우, 다음 중 직접난방에 해당하지 않는 것은?', opts: ['온수난방', '증기난방', '온풍난방', '복사난방', '패널히팅'], ans: 2, exp: '온풍난방은 공조기(열교환기)에서 공기를 가열한 뒤 덕트를 통해 실내로 불어넣는 간접난방 방식입니다.' },
+  { id: 68, cat: '공조', freq: 2, src: '22-3', q: '열손실 계산에 있어서 난방 부하를 줄이기 위한 방법과 거리가 먼 것은?', opts: ['단열재 설치', '출입구 회전문 설치', '축열조 설치', '2중창 설치', '기밀성 창호 적용'], ans: 2, exp: '축열조는 심야전력이나 태양열 등을 저장하는 열저장 설비일 뿐, 건물 외피의 열손실(난방부하) 자체를 줄이는 건축적 수단이 아닙니다.' },
+  { id: 69, cat: '공조', freq: 2, src: '22-3', q: '저탕형 급탕설비에서 저탕온도를 일정하게 유지하기 위해 사용되는 자동제어 기기는?', opts: ['스팀 사일렌서', '프리 히터', '파일럿 플레임', '서모스탯(Thermostat)', '안전밸브'], ans: 3, exp: '서모스탯(자동온도조절기)은 저탕조 내 온도를 감지해 열원 공급을 제어함으로써 설정 온도를 유지합니다.' },
+  { id: 70, cat: '공조', freq: 2, src: '24-1', q: '열관류에 대한 설명으로 가장 알맞은 것은?', opts: ['고체벽을 사이에 두고 양쪽의 유체 사이에 열이 이동하는 현상', '물체의 온도를 1℃ 상승시키는 데 필요한 열량', '유체와 고체벽 표면 사이에 열이 이동하는 현상', '고체 내부의 고온 부분에서 저온 부분으로 열이 전달되는 현상', '전자기파 형태로 열에너지가 직접 전달되는 현상'], ans: 0, exp: '열관류는 고온측 유체 → 벽체 표면(열전달) → 벽체 내부(열전도) → 저온측 표면(열전달)을 거쳐 양쪽 유체 사이에 열이 이동하는 종합 현상입니다.' },
+  { id: 71, cat: '공조', freq: 2, src: '24-3', q: '공기조화설비에서 에너지 절약을 위한 방법으로 옳지 않은 것은?', opts: ['전열교환기를 설치한다.', '대온도차 공조방식을 채용한다.', '예열운전 시 외기도입량을 증가시킨다.', '중간기에 외기냉방을 실시한다.', '변풍량(VAV) 방식을 채택한다.'], ans: 2, exp: '겨울철 난방 예열운전(워밍업) 시에는 외기 도입을 차단(전폐)하고 실내 공기만 재순환시켜야 에너지를 절약할 수 있습니다.' },
+  { id: 72, cat: '공조', freq: 2, src: '24-3', q: '증기난방설비에서 방열기나 배관 내에 공기가 고였을 경우에 관한 설명으로 옳지 않은 것은?', opts: ['장치 내의 공기가 열전달을 저하시켜 예열이 지연된다.', '증기나 응축수의 흐름을 방해한다.', '공기의 분압만큼 증기의 실질압력이 높아져 증기의 온도가 내려간다.', '방열기 내벽면에 공기막을 형성하여 전열을 저해한다.', '공기 중 산소와 탄산가스로 인해 배관 부식을 유발한다.'], ans: 2, exp: '전압력이 일정할 때 공기가 섞이면 공기의 분압만큼 증기의 분압(실질압력)이 낮아져 증기 포화온도가 내려갑니다.' },
+  { id: 73, cat: '공조', freq: 2, src: '24-3', q: '난방부하 계산에서 일반적으로 고려하지 않는 부하는?', opts: ['도입외기에 의한 외기부하', '인체의 발생열량에 의한 인체부하', '유리창을 통한 관류부하', '외벽을 통한 관류부하', '틈새바람(극간풍)에 의한 부하'], ans: 1, exp: '인체 발열량과 조명 발열량은 난방에 도움을 주는 취득열량이므로 안전측 설계를 위해 난방부하 계산에서는 제외합니다.' },
+  { id: 74, cat: '공조', freq: 2, src: '25-1', q: '냉풍과 온풍을 공조기 내부 혼합댐퍼로 혼합하여 부하조건이 다른 계통마다 개별 덕트로 공기를 공급하는 공기조화방식은?', opts: ['팬코일유닛방식', '멀티존유닛방식', '변풍량 단일덕트방식', '정풍량 단일덕트방식', '패키지유닛방식'], ans: 1, exp: '멀티존유닛방식은 공조기 본체 출구에서 구역별로 냉·온풍을 혼합해 여러 개의 개별 덕트로 송풍하는 방식입니다.' },
+  { id: 75, cat: '공조', freq: 2, src: '25-2', q: '난방용 열매 중 증기에 관한 설명으로 옳지 않은 것은?', opts: ['증기의 압력이 증가하면 포화증기가 갖게 되는 잠열은 감소한다.', '건포화증기를 다시 가열하면 온도가 높아지며 체적이 증가한다.', '포화증기의 비체적은 증기의 압력이 증가할수록 증가한다.', '증기의 포화온도는 압력의 변화에 따라 변한다.', '잠열을 이용하므로 온수보다 열 운반능력이 크다.'], ans: 2, exp: '증기 압력이 높아지면 압축되므로 단위 질량당 체적인 비체적(m³/kg)은 감소합니다.' },
+  { id: 76, cat: '공조', freq: 2, src: '25-3', q: '취출구 방향을 상하좌우 자유롭게 조절할 수 있어 주방, 공장 등의 국부냉방에 적용되는 취출구는?', opts: ['팬형', '라인형', '핑거루버', '아네모스탯형', '노즐형'], ans: 2, exp: '핑거루버(선형·격자형 가동 날개)는 기류 방향을 상하좌우 자유롭게 조절할 수 있어 국부 냉방에 적합합니다.' },
+  { id: 77, cat: '전기소방', freq: 2, src: '21-1', q: '조명 단위에 대한 조합 중 틀린 것은?', opts: ['광속 - lm', '조도 - lx', '휘도 - sb(스틸브)', '광도 - cd/m²', '광속발산도 - rlx'], ans: 3, exp: '광도의 단위는 cd(칸델라)이며, cd/m²는 휘도(니트, nt)의 단위입니다.' },
+  { id: 78, cat: '전기소방', freq: 2, src: '21-1', q: '전면이나 후면 또는 양면에 개폐기, 과전류차단장치, 모선 및 계측기 등이 부착된 대형 패널 조립품으로 정의되는 전기설비 용어는?', opts: ['배전반', '캐비닛', '분전반', '차단기', '단로기'], ans: 0, exp: '수변전설비에서 계기류·계전기류·개폐기류를 집중 설치한 대형 패널은 배전반, 각 간선에서 부하로 분기하는 곳에 두는 것은 분전반입니다.' },
+  { id: 79, cat: '전기소방', freq: 2, src: '21-2', q: '금속관 공사에 관한 설명으로 옳지 않은 것은?', opts: ['전선의 인입과 교체가 용이하다.', '전선의 과열로 인한 화재의 위험성이 작다.', '외부적 물리력에 대한 전선보호의 신뢰성이 높다.', '철근콘크리트 건물의 매입 배선으로는 사용할 수 없다.', '은폐장소, 노출장소, 옥내·외 등 광범위하게 사용된다.'], ans: 3, exp: '금속관 공사는 기계적 강도가 우수해 철근콘크리트 건물의 슬래브·벽체 매입 배선에 가장 널리 사용됩니다.' },
+  { id: 80, cat: '전기소방', freq: 2, src: '21-3', q: '구조가 간단하고 가격이 비교적 저렴해 건축설비의 펌프·송풍기 동력용으로 가장 많이 사용되는 전동기는?', opts: ['직권전동기', '유도전동기', '동기전동기', '직류전동기', '복권전동기'], ans: 1, exp: '3상 교류 유도전동기는 구조가 튼튼하고 가격이 저렴해 일반 건축설비 동력원으로 가장 널리 쓰입니다.' },
+  { id: 81, cat: '전기소방', freq: 2, src: '22-1', q: '축전지실에 관한 설명으로 옳지 않은 것은?', opts: ['내진성을 고려한다.', '축전지실의 천장높이는 1.8m 이상으로 한다.', '축전지실의 전기 배선은 비닐 전선을 사용한다.', '개방형 축전지의 경우 조명 기구는 내산형으로 한다.', '환기 설비를 갖추어 수소가스 체류를 방지한다.'], ans: 1, exp: '축전지실의 천장높이는 보수 및 점검 공간을 위해 2.4m 이상으로 해야 합니다.' },
+  { id: 82, cat: '전기소방', freq: 2, src: '22-3', q: '전압강하(Voltage Drop)에 관한 설명으로 옳은 것은?', opts: ['전선에 전류가 흐를 때 전원측 전압보다 부하측 전압이 커지는 현상이다.', '저항이 적은 전선을 사용하면 전압강하는 커진다.', '전선을 가늘게 하면 전압강하가 발생하지 않는다.', '전압강하가 크면 전등은 광속이 감소하고 전동기는 토크가 감소한다.', '간선의 전압강하 한도는 5% 이내이다.'], ans: 3, exp: '전압강하가 심해 부하측 전압이 떨어지면 조명은 어두워지고(광속 감소), 전동기는 회전력(토크)이 저하됩니다.' },
+  { id: 83, cat: '전기소방', freq: 2, src: '24-1', q: '건축물에 설치되는 예비전원설비에 해당하지 않는 것은?', opts: ['축전지 설비', '자가발전설비', '수변전설비', '무정전 전원설비(UPS)', '비상용 발전기'], ans: 2, exp: '수변전설비는 한국전력으로부터 상용전원을 공급받아 변압·배전하는 주전원(강전) 설비입니다.' },
+  { id: 84, cat: '전기소방', freq: 2, src: '25-1', q: '자동화재탐지설비의 구성 요소에 속하지 않는 것은?', opts: ['수신기', '유도등', '중계기', '음향장치(경종)', '발신기'], ans: 1, exp: '유도등은 화재 시 피난 경로를 안내하는 피난구조설비에 속하며, 자동화재탐지설비(경보설비)의 구성 요소가 아닙니다.' },
+  { id: 85, cat: '전기소방', freq: 2, src: '25-3', q: '지락전류를 영상변류기(ZCT)로 검출하여 설정된 시간 내에 회로의 전원을 자동으로 차단하는 장치는?', opts: ['단로스위치', '누전차단기', '절환스위치', '전자접촉기', '유입개폐기'], ans: 1, exp: '누전차단기는 영상변류기(ZCT)를 통해 누설(지락) 전류를 감지하고 자동으로 전로를 차단해 감전과 화재를 예방합니다.' }
+];
+
+// ==================== 3. 기출 응용 변형문제 은행 (35문항, ID 101~135) ====================
+const VARIANTS_DB = [
+  // --- 역발상 (옳은/틀린 선지 반전) ---
+  { id: 101, cat: '위생', vtype: '역발상', freq: 6, src: '변형·고가수조', q: '급수방식 중 고가수조방식에 관한 설명으로 옳은 것은?', opts: ['수질 오염 가능성이 모든 급수방식 중 가장 낮다.', '옥상 탱크를 두지 않으므로 건축물 상부의 구조적 보강이 필요 없다.', '급수 공급압력이 일정하고 대규모 급수 수요에 쉽게 대응할 수 있다.', '정전이나 단수 시에는 즉시 급수가 중단된다.', '주로 상향급수 배관방식을 채택한다.'], ans: 2, exp: '기출에서는 "옳지 않은 것"을 묻지만, 변형에서는 고가수조의 진짜 장점(수압 일정·대규모 급수 가능)을 "옳은 것"으로 고르게 했습니다.' },
+  { id: 102, cat: '위생', vtype: '역발상', freq: 5, src: '변형·급수비교', q: '각종 급수방식에 관한 설명으로 옳지 않은 것은?', opts: ['수도직결방식은 정전 시에도 수도본관 압력이 유지되면 급수가 가능하다.', '압력수조방식은 탱크 내 공기압 변화로 인해 급수압력 변동이 심하다.', '고가수조방식은 단수 시에도 저수조 용량만큼 일정 시간 급수할 수 있다.', '펌프직송방식은 옥상 고가수조가 필요 없어 건물 외관 미관에 유리하다.', '압력수조방식은 별도의 공기압축기나 기밀수조가 필요 없어 설비비가 가장 저렴하다.'], ans: 4, exp: '압력수조방식은 높은 압력을 견디는 기밀수조와 공기압축기가 필요해 설비비가 고가입니다.' },
+  { id: 103, cat: '위생', vtype: '역발상', freq: 6, src: '변형·트랩봉수', q: '배수트랩의 봉수 파괴 원인 중 통기관의 설치만으로 방지할 수 있는 것끼리 짝지어진 것은?', opts: ['모세관 현상, 증발 현상', '자기 사이펀 작용, 유도 사이펀 작용, 분출 작용', '증발 현상, 관성 작용, 서어징 현상', '모세관 현상, 분출 작용, 증발 현상', '자기 사이펀 작용, 모세관 현상'], ans: 1, exp: '통기관은 배수관 내 공기 압력 변화(자기 사이펀·유도 사이펀·분출 작용)를 대기압과 평형시켜 봉수 파괴를 막습니다.' },
+  { id: 104, cat: '위생', vtype: '역발상', freq: 4, src: '변형·수격작용', q: '급수배관의 수격작용(Water Hammering)을 방지하기 위한 대책으로 옳은 것은?', opts: ['배관 내 유속을 최대한 빠르게 설계한다.', '급수관의 관경을 가늘게 축소한다.', '수전이나 밸브를 급속 개폐형으로 교체한다.', '수전 근처에 공기실(Air Chamber)이나 워터해머 방지기를 설치한다.', '배관의 굴곡 개소를 최대한 많이 둔다.'], ans: 3, exp: '수격작용 방지책: ① 공기실(Air Chamber)·방지기 설치 ② 관경 확대 ③ 유속 저하 ④ 굴곡부 최소화.' },
+  { id: 105, cat: '위생', vtype: '역발상', freq: 4, src: '변형·플러시밸브', q: '플러시 밸브(세정밸브)식 대변기에 관한 설명으로 옳은 것은?', opts: ['세정 후 물이 차기를 기다려야 하므로 연속사용이 불가능하다.', '세정 소음이 매우 작아 일반 주택의 침실 옆 화장실에 가장 적합하다.', '최저 필요수압 0.07MPa 이상과 25mm 이상의 접속 급수관경이 요구된다.', '저수탱크가 내장되어 있어 역사이펀 방지를 위한 진공방지기가 불필요하다.', '로 탱크식에 비해 필요 급수압력이 낮다.'], ans: 2, exp: '플러시 밸브식은 연속사용 가능·소음 큼·최저수압 0.07MPa 이상·관경 25mm 이상·버큠 브레이커 필수입니다.' },
+  { id: 106, cat: '위생', vtype: '역발상', freq: 4, src: '변형·개별급탕', q: '중앙식 급탕법과 비교한 개별식(국소식) 급탕법의 특징으로 옳은 것은?', opts: ['배관 길이가 길어 배관 도중의 열손실이 크다.', '기구의 동시사용률을 고려해 가열장치의 전체 용량을 줄일 수 있다.', '건물 준공 후 급탕 개소를 증설하기가 매우 어렵다.', '배관 거리가 짧아 열손실이 적고 필요한 곳에서 즉시 고온수를 얻기 쉽다.', '급탕 개소마다 가열기 설치 공간이 필요하지 않다.'], ans: 3, exp: '개별식은 배관이 짧아 열손실이 적고 증설이 쉬우나, 개소별 가열기 공간이 필요하고 동시사용률 적용이 어렵습니다.' },
+  { id: 107, cat: '공조', vtype: '역발상', freq: 7, src: '변형·팬코일', q: '공기조화방식 중 팬코일 유닛(FCU) 방식에 관한 설명으로 옳은 것은?', opts: ['대형 덕트 샤프트가 필수적으로 요구되어 층고가 높아진다.', '실내에 수배관이 없으므로 누수의 염려가 전혀 없다.', '각 실의 유닛을 개별 제어하기 쉽고 중앙기계실 면적을 줄일 수 있다.', '외기 도입량이 매우 많아 실내 공기 오염 우려가 가장 적다.', '극장이나 대형 스튜디오처럼 천장이 높은 대공간에 가장 적합하다.'], ans: 2, exp: '팬코일 유닛(전수식)은 덕트 스페이스가 불필요하고 개별제어가 용이하며 기계실 면적이 작지만, 누수 우려와 외기 부족 단점이 있습니다.' },
+  { id: 108, cat: '공조', vtype: '역발상', freq: 5, src: '변형·2중덕트', q: '공기조화방식 중 2중덕트방식에 관한 설명으로 옳은 것은?', opts: ['냉풍과 온풍을 혼합하지 않으므로 에너지 손실이 가장 적다.', '덕트가 1개 계통이므로 덕트 스페이스가 매우 작다.', '부하 특성이 서로 다른 다수의 실이나 존을 동시에 냉·난방 제어할 수 있다.', '혼합상자가 없어 소음과 진동이 전혀 발생하지 않는다.', '전수방식의 대표적인 공조 시스템이다.'], ans: 2, exp: '2중덕트방식은 에너지 소비가 크고 덕트 공간이 넓지만, 부하 특성이 다른 여러 존을 동시에 정밀 제어할 수 있는 것이 핵심 장점입니다.' },
+  { id: 109, cat: '공조', vtype: '역발상', freq: 5, src: '변형·증기난방', q: '온수난방과 비교한 증기난방의 특징으로 옳은 것은?', opts: ['예열시간이 길어 간헐난방에는 부적합하다.', '증기의 잠열을 이용하므로 방열면적과 배관 관경을 작게 할 수 있다.', '방열기 표면온도가 낮아 난방의 쾌감도가 매우 높다.', '난방부하 변동에 따른 방열량 조절이 매우 쉽다.', '한랭지에서 운전 정지 시 동결의 우려가 온수난방보다 크다.'], ans: 1, exp: '증기난방은 잠열 이용으로 방열면적·관경이 작고 예열시간이 짧아 간헐난방에 적합하나, 쾌감도가 낮고 부하 조절이 어렵습니다.' },
+  { id: 110, cat: '공조', vtype: '역발상', freq: 5, src: '변형·복사난방', q: '바닥복사난방에 관한 설명으로 옳은 것은?', opts: ['열용량이 매우 작아 외기 온도 급변에 따른 방열량 조절이 빠르다.', '예열시간이 짧아 일시적으로 사용하는 간헐난방 실에 가장 적합하다.', '창문 아래에 방열기를 노출 설치하므로 실내 바닥 유효면적이 줄어든다.', '천장고가 높은 대공간이나 개방 상태의 실에서도 난방 효과를 얻을 수 있다.', '배관이 노출되어 있어 누수 등 하자 발견과 보수가 매우 쉽다.'], ans: 3, exp: '복사난방은 복사열 전달 방식이므로 천장고가 높거나 문이 열려 있는 공간에서도 난방감을 얻을 수 있습니다.' },
+  { id: 111, cat: '전기소방', vtype: '역발상', freq: 4, src: '변형·간접조명', q: '조명방식 중 간접조명방식에 관한 설명으로 옳은 것은?', opts: ['광원의 빛이 작업면에 직접 도달해 조명률이 가장 높다.', '눈부심이 심하고 짙은 그림자가 생겨 입체감 표현에 유리하다.', '천장이나 윗벽의 반사를 이용하므로 조도가 균일하고 눈부심이 적다.', '실내 천장면의 반사율과는 무관하게 일정한 조도를 낸다.', '공장 작업대나 정밀 조립실의 국부 조명에 주로 사용된다.'], ans: 2, exp: '간접조명은 상향광속 90~100%를 천장·윗벽에 반사시켜 눈부심이 적고 조도가 균일하며 부드러운 분위기를 냅니다.' },
+  { id: 112, cat: '전기소방', vtype: '역발상', freq: 4, src: '변형·금속관공사', q: '옥내배선 중 금속관 공사에 관한 설명으로 옳지 않은 것은?', opts: ['철근콘크리트 건물의 슬래브 및 벽체 매입 배선으로 널리 사용된다.', '외부적 충격이나 물리적 외력에 대한 전선 보호가 우수하다.', '전선의 과열로 인한 화재 위험성이 작다.', '전선의 인입 및 추후 교체가 용이하다.', '굴곡이 매우 많은 목조 주택의 노출 배선에 가장 경제적이다.'], ans: 4, exp: '금속관 공사는 관 가공(벤딩)에 기술이 필요해 굴곡이 많은 목조 건물에는 부적합하며, 철근콘크리트 매입 배선에 주로 쓰입니다.' },
+
+  // --- 짝꿍 개념 치환 (가열↔냉각, 흡수식↔압축식, LPG↔LNG, 제2종↔제3종, 차동식↔정온식) ---
+  { id: 113, cat: '공조', vtype: '짝꿍치환', freq: 7, src: '변형·습공기냉각', q: '습공기선도 상에서 불포화 습공기를 노점온도 이하로 냉각(감습)시킬 때 상태값 변화로 옳은 것은?', opts: ['절대습도는 변하지 않고 일정하다.', '상대습도는 감소한다.', '절대습도와 엔탈피가 모두 감소한다.', '건구온도는 낮아지지만 엔탈피는 증가한다.', '비체적은 증가한다.'], ans: 2, exp: '단순 가열·냉각에서는 절대습도가 일정하지만, 노점온도 이하로 과냉각하면 수증기가 응축(결로)되므로 절대습도까지 감소합니다!' },
+  { id: 114, cat: '공조', vtype: '짝꿍치환', freq: 4, src: '변형·압축식냉동기', q: '증기 압축식 냉동기의 기본 냉동사이클 순서로 옳은 것은?', opts: ['증발기 → 흡수기 → 발생기 → 응축기', '압축기 → 응축기 → 팽창밸브 → 증발기', '발생기 → 응축기 → 증발기 → 흡수기', '팽창밸브 → 압축기 → 증발기 → 응축기', '응축기 → 압축기 → 팽창밸브 → 증발기'], ans: 1, exp: '기출에서 자주 묻는 "증발기→흡수기→발생기→응축기"는 흡수식 냉동기이고, 증기 압축식 냉동기는 "압축기 → 응축기 → 팽창밸브 → 증발기"입니다.' },
+  { id: 115, cat: '공조', vtype: '짝꿍치환', freq: 5, src: '변형·정풍량CAV', q: '공기조화방식 중 정풍량 단일덕트(CAV) 방식에 관한 설명으로 옳은 것은?', opts: ['송풍 온도를 일정하게 두고 실내 부하에 따라 송풍량을 조절한다.', '송풍량을 일정하게 유지하면서 부하 변동에 따라 송풍 온·습도를 변화시킨다.', '각 실별로 독립적인 온도 조절이 매우 용이하다.', '저부하 운전 시 외기 도입량이 줄어 실내 공기가 오염되기 쉽다.', '변풍량(VAV) 방식에 비해 반송동력 절감 효과가 크다.'], ans: 1, exp: '변풍량(VAV)과 정풍량(CAV)을 뒤바꾼 함정 문항입니다. 정풍량 방식은 풍량 일정·온도 변화 방식이며 개별 실 온도조절이 어렵습니다.' },
+  { id: 116, cat: '공조', vtype: '짝꿍치환', freq: 3, src: '변형·제3종환기', q: '화장실, 욕실, 주방, 지하 주차장 등 악취와 오염물질이 발생하는 실에 가장 적합한 환기방식은?', opts: ['제1종 환기(강제급기 + 강제배기)', '제2종 환기(강제급기 + 자연배기)', '제3종 환기(자연급기 + 강제배기)', '제4종 환기(자연급기 + 자연배기)', '압입식 정압 유지 환기'], ans: 2, exp: '화장실·주방은 악취가 인접 거실로 새어 나오지 않도록 실내를 부압(-)으로 유지하는 제3종 환기(자연급기+강제배기)를 적용합니다.' },
+  { id: 117, cat: '공조', vtype: '짝꿍치환', freq: 4, src: '변형·연관보일러', q: '수관식 보일러와 비교한 원통형(연관식·노통연관식) 보일러의 특징으로 옳은 것은?', opts: ['보유수량이 적어 증기 발생 시간이 매우 짧다.', '사용압력이 1.0MPa 이상의 초고압 대용량에 주로 쓰인다.', '보유수량이 많아 부하 변동에 따른 압력 변화가 적으나 예열시간이 길다.', '전열면적이 넓어 동일 용량 대비 설치면적이 수관식보다 작다.', '수처리가 매우 까다롭고 고장 시 수리가 어렵다.'], ans: 2, exp: '수관식과 반대로 원통형(연관식) 보일러는 보유수량이 많아 예열시간이 길지만 부하변동 시 압력 변동이 완만하고 취급이 쉽습니다.' },
+  { id: 118, cat: '전기소방', vtype: '짝꿍치환', freq: 7, src: '변형·차동식감지기', q: '자동화재탐지설비의 감지기 중 주위 온도가 일정한 온도상승률 이상으로 급상승할 때 작동하며, 일반 사무실·거실 등에 주로 설치하는 것은?', opts: ['정온식 스폿형 감지기', '차동식 감지기', '정온식 감지선형 감지기', '광전식 분리형 감지기', '이온화식 감지기'], ans: 1, exp: '일정 온도 이상(보일러실·주방) = 정온식, 일정 온도상승률 이상(일반 거실·사무실) = 차동식입니다.' },
+  { id: 119, cat: '전기소방', vtype: '짝꿍치환', freq: 5, src: '변형·LPG특성', q: 'LPG(액화석유가스)의 일반적 특성에 관한 설명으로 옳지 않은 것은?', opts: ['주성분은 프로판(C3H8)과 부탄(C4H10)이다.', '공기보다 비중이 커서 누설 시 바닥에 체류한다.', '가스누출경보기는 천장 면으로부터 30cm 이내에 설치한다.', '순수한 상태에서는 무색·무취이므로 부취제를 첨가한다.', '연소 시 필요한 이론 공기량이 도시가스(LNG)보다 많다.'], ans: 2, exp: 'LPG는 공기보다 무거워 바닥 면으로부터 30cm 이내에 경보기를 설치합니다. 천장 아래 30cm는 공기보다 가벼운 LNG(도시가스) 기준입니다.' },
+  { id: 120, cat: '전기소방', vtype: '짝꿍치환', freq: 4, src: '변형·직접조명', q: '조명기구의 배광에 따른 분류 중 직접조명방식에 관한 설명으로 옳지 않은 것은?', opts: ['발산광속의 90~100%가 작업면을 직접 비춘다.', '조명률이 높아 간접조명에 비해 소비전력이 적고 경제적이다.', '작업면에 높은 조도를 쉽게 얻을 수 있다.', '눈부심이 적고 그림자가 거의 없어 부드러운 분위기를 만든다.', '공장의 일반 작업장 조명 등에 널리 사용된다.'], ans: 3, exp: '직접조명은 조명률이 높고 경제적이지만 휘도 차가 크고 짙은 그림자와 눈부심(글레어)이 발생합니다.' },
+  { id: 121, cat: '전기소방', vtype: '짝꿍치환', freq: 3, src: '변형·분전반단로기', q: '송전선이나 변전소에서 차단기를 개방한 무부하 상태에서 회로의 접속을 변경하거나 점검 시 회로를 구분하기 위해 개폐하는 장치는?', opts: ['누전차단기(ELB)', '단로기(DS)', '배전반', '영상변류기(ZCT)', '전자개폐기'], ans: 1, exp: '단로기(DS)는 부하전류 차단 능력이 없어 반드시 차단기 개방 후 무부하 상태에서 회로를 분리·접속 변경할 때 사용합니다.' },
+  { id: 122, cat: '전기소방', vtype: '짝꿍치환', freq: 3, src: '변형·화재급수', q: '화재의 분류 중 전기기기나 배선 등 전류가 흐르고 있는 상태에서 발생하는 전기화재는 몇 급 화재인가?', opts: ['A급 화재', 'B급 화재', 'C급 화재', 'D급 화재', 'K급 화재'], ans: 2, exp: 'A급(일반 가연물), B급(유류·가스, 재가 안 남음), C급(전기화재), K급(주방 동식물유 화재).' },
+  { id: 123, cat: '전기소방', vtype: '짝꿍치환', freq: 3, src: '변형·부동충전', q: '축전지의 충전방식 중 자기방전을 보충함과 동시에 상용부하는 충전기가 부담하고, 일시적인 대전류 부하는 축전지가 부담하게 하는 가장 일반적인 방식은?', opts: ['보통 충전', '급속 충전', '균등 충전', '부동 충전', '세류 충전'], ans: 3, exp: '부동 충전은 충전기와 축전지를 부하에 병렬 접속하여 상시 자기방전을 보충하고 대전류 부하에 대응하는 방식입니다.' },
+
+  // --- 기준치·수치 함정 (소방 방수압, 보호각, 통기 개수, 봉수 깊이, 보일러 출력) ---
+  { id: 124, cat: '위생', vtype: '수치함정', freq: 4, src: '변형·봉수깊이', q: '일반적인 배수트랩의 유효 봉수깊이 기준으로 가장 적절한 것은?', opts: ['10mm 이상 30mm 이하', '30mm 이상 50mm 이하', '50mm 이상 100mm 이하', '100mm 이상 150mm 이하', '150mm 이상 200mm 이하'], ans: 2, exp: '트랩의 유효 봉수깊이는 50 ~ 100mm(5~10cm)가 표준입니다.' },
+  { id: 125, cat: '위생', vtype: '수치함정', freq: 4, src: '변형·통기관경', q: '배수·통기 배관의 최소 관경 및 설치 기준에 관한 설명으로 옳지 않은 것은?', opts: ['신정통기관의 관경은 배수수직관의 관경보다 작게 해서는 안 된다.', '각개통기관의 관경은 접속하는 배수관경의 1/2 이상(최소 32mm 이상)으로 한다.', '결합통기관은 층수가 많은 고층 건물에서 5개 층마다 설치한다.', '루프통기관 하나로 통기할 수 있는 최대 위생기구 수는 12개까지이다.', '통기관은 관 길이를 짧게 하고 굴곡 개소를 적게 한다.'], ans: 3, exp: '루프통기관 1개에 접속할 수 있는 최대 위생기구 수는 2개 이상 8개 이내입니다.' },
+  { id: 126, cat: '위생', vtype: '수치함정', freq: 3, src: '변형·신축이음간격', q: '배관의 열팽창에 의한 파손을 방지하기 위해 신축이음쇠를 설치할 때, 동관과 강관의 표준 설치 간격으로 옳은 것은?', opts: ['동관: 10m마다, 강관: 20m마다', '동관: 20m마다, 강관: 30m마다', '동관: 30m마다, 강관: 20m마다', '동관: 30m마다, 강관: 40m마다', '동관: 40m마다, 강관: 50m마다'], ans: 1, exp: '동관은 선팽창계수가 강관보다 크므로 20m마다, 강관은 30m마다 신축이음을 설치합니다.' },
+  { id: 127, cat: '위생', vtype: '수치함정', freq: 2, src: '변형·급수압한도', q: '초고층 건축물의 급수 조닝 설계 시 일반 주거(아파트·호텔·병원) 및 사무소 건물의 적정 최대 급수압력 한도로 옳은 것은?', opts: ['주거: 0.1~0.2MPa, 사무소: 0.2~0.3MPa', '주거: 0.3~0.4MPa, 사무소: 0.4~0.5MPa', '주거: 0.5~0.6MPa, 사무소: 0.7~0.8MPa', '주거: 0.7~0.8MPa, 사무소: 0.9~1.0MPa', '주거와 사무소 모두 1.0MPa 이상'], ans: 1, exp: '적정 급수압 한도는 호텔·아파트·병원 0.3~0.4MPa(30~40mAq), 사무소 건물 0.4~0.5MPa(40~50mAq)입니다.' },
+  { id: 128, cat: '공조', vtype: '수치함정', freq: 4, src: '변형·보일러출력', q: '보일러 출력에 관한 설명으로 옳지 않은 것은?', opts: ['정미출력은 난방부하와 급탕부하를 합한 용량이다.', '상용출력은 정미출력에 배관손실(배관부하)을 더한 값이다.', '정격출력은 상용출력에 예열부하를 더한 값으로 보일러 선정의 기준이 된다.', '상용출력은 정미출력의 약 1.2배, 정격출력은 정미출력의 약 1.35배이다.', '정미출력은 난방부하·급탕부하·배관손실·예열부하를 모두 합한 최대 출력이다.'], ans: 4, exp: '4가지 부하(난방+급탕+배관+예열)를 모두 합한 것은 정격출력이며, 정미출력은 순수 난방+급탕부하입니다.' },
+  { id: 129, cat: '공조', vtype: '수치함정', freq: 2, src: '변형·방위계수', q: '난방부하 계산 시 구조체를 통한 열손실에 곱해주는 방위계수(보정계수) 값이 가장 작은 방위는?', opts: ['북측 외벽', '동측 외벽', '서측 외벽', '남동·남서측 외벽', '남측 외벽'], ans: 4, exp: '일사 취득이 가장 유리한 남측 외벽의 방위계수가 1.0으로 가장 작고, 북측·지붕·바람이 센 곳이 1.2로 가장 큽니다.' },
+  { id: 130, cat: '전기소방', vtype: '수치함정', freq: 4, src: '변형·피뢰침보호각', q: '낙뢰의 우려가 있는 건축물(높이 20m 이상)에 피뢰침을 설치할 때 일반 건축물과 위험물 저장·처리시설의 보호각 기준으로 옳은 것은?', opts: ['일반 건축물: 45° 이하, 위험물 시설: 30° 이하', '일반 건축물: 60° 이하, 위험물 시설: 45° 이하', '일반 건축물: 45° 이하, 위험물 시설: 60° 이하', '일반 건축물: 75° 이하, 위험물 시설: 60° 이하', '일반 건축물과 위험물 시설 모두 60° 이하'], ans: 1, exp: '피뢰침 보호각은 일반 건축물 60° 이하, 위험물 저장 및 처리시설은 더 엄격한 45° 이하입니다.' },
+  { id: 131, cat: '전기소방', vtype: '수치함정', freq: 4, src: '변형·소화설비수치', q: '옥내소화전설비 및 옥외소화전설비의 노즐 선단 최소 방수압력과 방수량 기준으로 옳은 것은?', opts: ['옥내: 0.1MPa·80L/min, 옥외: 0.17MPa·130L/min', '옥내: 0.17MPa·130L/min, 옥외: 0.25MPa·350L/min', '옥내: 0.25MPa·350L/min, 옥외: 0.17MPa·130L/min', '옥내: 0.17MPa·350L/min, 옥외: 0.25MPa·130L/min', '옥내: 0.35MPa·450L/min, 옥외: 0.25MPa·350L/min'], ans: 1, exp: '옥내소화전(0.17MPa 이상, 130L/min 이상), 옥외소화전(0.25MPa 이상, 350L/min 이상)입니다.' },
+  { id: 132, cat: '전기소방', vtype: '수치함정', freq: 3, src: '변형·송수구기준', q: '옥내소화전설비의 송수구 설치 기준에 관한 설명으로 옳지 않은 것은?', opts: ['소방차가 쉽게 접근할 수 있고 노출된 장소에 설치한다.', '지면으로부터 높이 0.5m 이상 1.0m 이하의 위치에 설치한다.', '구경 65mm의 쌍구형 또는 단구형으로 한다.', '송수구 가까운 부분에 자동배수밸브 및 체크밸브를 설치한다.', '지면으로부터 높이 0.3m 이하의 바닥 면에 매립 설치한다.'], ans: 4, exp: '옥내소화전 송수구는 소방호스 연결이 쉽도록 지면으로부터 높이 0.5m 이상 1.0m 이하에 설치합니다.' },
+  { id: 133, cat: '전기소방', vtype: '수치함정', freq: 3, src: '변형·전압강하한도', q: '옥내배선 설계 시 허용되는 전압강하의 한도(인입선·간선·분기회로)로 옳은 것은?', opts: ['인입선 1%, 간선 1%, 분기회로 2%', '인입선 2%, 간선 2%, 분기회로 5%', '인입선 1%, 간선 2%, 분기회로 3%', '인입선 2%, 간선 1%, 분기회로 1%', '인입선·간선·분기회로 모두 3%'], ans: 0, exp: '전압강하 한도는 인입선 1% 이내, 간선 1% 이내, 분기회로 2% 이내입니다. (분기회로 전선 길이는 30m 이하 권장)' },
+  { id: 134, cat: '전기소방', vtype: '수치함정', freq: 3, src: '변형·LPG보관', q: '액화석유가스(LPG) 용기의 보관 및 취급 기준에 관한 설명으로 옳지 않은 것은?', opts: ['용기의 보관온도는 최대 40℃ 이하로 유지한다.', '통풍이 잘 되는 옥외에 보관하고 직사광선을 피한다.', '용기 보관장소 2m 이내에는 화기의 접근을 금지한다.', '화재 예방을 위해 밀폐된 지하실에 보관하는 것이 원칙이다.', '용기는 넘어지지 않도록 전도 방지 조치를 한다.'], ans: 3, exp: 'LPG는 공기보다 무거워 누설 시 바닥에 고여 폭발 위험이 크므로 지하실 보관을 엄격히 금지하고 통풍이 잘 되는 옥외에 둡니다.' },
+  { id: 135, cat: '전기소방', vtype: '수치함정', freq: 3, src: '변형·유도등조도', q: '피난구조설비인 유도등 및 비상조명등의 조도 기준에 관한 설명으로 옳지 않은 것은?', opts: ['복도·거실통로유도등은 바닥면 조도 1 lx 이상이어야 한다.', '계단통로유도등은 바닥면 조도 0.5 lx 이상이어야 한다.', '객석유도등은 바닥면 조도 0.2 lx 이상이어야 한다.', '비상조명등은 바닥면 조도 1 lx 이상이어야 한다.', '계단통로유도등은 바닥면 조도 5 lx 이상이어야 한다.'], ans: 4, exp: '유도등 조도 기준: 복도·거실통로 1 lx 이상, 계단통로 0.5 lx 이상, 객석 0.2 lx 이상, 비상조명등 1 lx 이상입니다.' }
+];
+
+const ALL_QUESTIONS = [...QUESTIONS_DB, ...VARIANTS_DB];
+
+// ==================== 4. 상태 관리 (탭별 완전 분리) ====================
+const STORAGE_KEYS = {
+  theme: 'arch_theory_theme_v2',
+  past: 'arch_theory_past_v2',
+  variant: 'arch_theory_variant_v2',
+  exam: 'arch_theory_exam_v2'
+};
+
+let state = {
+  currentTab: 'notes',
+  noteCat: 'all',
+  hideKw: false,
+  pastData: JSON.parse(localStorage.getItem(STORAGE_KEYS.past)) || { answers: {}, stars: {} },
+  pastFilter: { cat: 'all', starOnly: false, unsolvedOnly: false },
+  varData: JSON.parse(localStorage.getItem(STORAGE_KEYS.variant)) || { answers: {}, stars: {}, order: null },
+  varFilter: 'all',
+  examData: JSON.parse(localStorage.getItem(STORAGE_KEYS.exam)) || {
+    sub: 'quiz',
+    poolMode: 'mixed', // 'mixed' | 'past' | 'variant'
+    instantGrade: true,
+    submitted: false,
+    ids: [],
+    answers: {},
+    wrongBank: {}
+  }
+};
+
+function savePast() { localStorage.setItem(STORAGE_KEYS.past, JSON.stringify(state.pastData)); }
+function saveVar() { localStorage.setItem(STORAGE_KEYS.variant, JSON.stringify(state.varData)); }
+function saveExam() { localStorage.setItem(STORAGE_KEYS.exam, JSON.stringify(state.examData)); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ==================== 5. 테마 & 내비게이션 ====================
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_KEYS.theme);
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    updateThemeIcon(true);
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem(STORAGE_KEYS.theme, 'light');
+    updateThemeIcon(false);
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem(STORAGE_KEYS.theme, 'dark');
+    updateThemeIcon(true);
+  }
+}
+
+function updateThemeIcon(isDark) {
+  const icon = document.getElementById('themeIcon');
+  icon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+function switchTab(tab) {
+  state.currentTab = tab;
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById(`tab-${tab}`);
+  requestAnimationFrame(() => target.classList.add('active'));
+
+  const topBtns = Array.from(document.querySelectorAll('.top-nav-btn'));
+  topBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  updateTopIndicator();
+
+  const botBtns = Array.from(document.querySelectorAll('.bottom-nav-btn'));
+  const idx = botBtns.findIndex(b => b.dataset.tab === tab);
+  botBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('bottomIndicator').style.transform = `translateX(${idx * 100}%)`;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateTopIndicator() {
+  const activeBtn = document.querySelector('.top-nav-btn.active');
+  const indicator = document.getElementById('topIndicator');
+  if (!activeBtn || !indicator) return;
+  indicator.style.width = `${activeBtn.offsetWidth}px`;
+  indicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+}
+
+window.addEventListener('resize', updateTopIndicator);
+
+// ==================== 6. 암기노트 렌더링 ====================
+function renderNotes() {
+  const container = document.getElementById('notesContainer');
+  const list = state.noteCat === 'all' ? NOTES_DATA : NOTES_DATA.filter(n => n.cat === state.noteCat);
+  const catLabel = { '위생': '급배수·위생설비', '공조': '공조·난방·열원', '전기소방': '전기·조명·소방·가스' };
+
+  container.innerHTML = list.map((n, i) => `
+    <article class="note-card" style="animation-delay:${i * 40}ms">
+      <div class="note-header">
+        <span class="note-cat">${catLabel[n.cat]}</span>
+        <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">기말 핵심 요약</span>
+      </div>
+      <h3 class="note-title">${n.title}</h3>
+      <ul class="note-list">
+        ${n.items.map(it => `<li>${it}</li>`).join('')}
+      </ul>
+      ${n.table ? `
+        <table class="comp-table">
+          <thead><tr>${n.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${n.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      ` : ''}
+    </article>
+  `).join('');
+
+  container.querySelectorAll('.kw').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('revealed'));
+  });
+}
+
+function filterNotes(cat, btn) {
+  state.noteCat = cat;
+  document.querySelectorAll('#noteFilterGroup .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderNotes();
+}
+
+function toggleHideKeywords() {
+  state.hideKw = !state.hideKw;
+  document.body.classList.toggle('hide-kw', state.hideKw);
+  document.querySelectorAll('.kw').forEach(el => el.classList.remove('revealed'));
+  const btn = document.getElementById('hideKwBtn');
+  btn.textContent = state.hideKw ? '키워드 모두 보이기' : '핵심 키워드 가리기';
+  showToast(state.hideKw ? '키워드 가림 모드: 블러된 단어를 눌러 확인하세요' : '키워드가 모두 표시됩니다');
+}
+
+// ==================== 7. 단골 기출 45제 렌더링 ====================
+const PAST_45_LIST = QUESTIONS_DB.slice(0, 45);
+
+function renderPast() {
+  const container = document.getElementById('pastContainer');
+  const { cat, starOnly, unsolvedOnly } = state.pastFilter;
+
+  const filtered = PAST_45_LIST.filter(q => {
+    if (cat !== 'all' && q.cat !== cat) return false;
+    if (starOnly && !state.pastData.stars[q.id]) return false;
+    if (unsolvedOnly && state.pastData.answers[q.id] !== undefined) return false;
+    return true;
+  });
+
+  const solvedIds = Object.keys(state.pastData.answers);
+  const solvedCount = solvedIds.length;
+  const correctCount = solvedIds.filter(id => {
+    const q = PAST_45_LIST.find(item => item.id === Number(id));
+    return q && state.pastData.answers[id] === q.ans;
+  }).length;
+  const pct = Math.round((solvedCount / 45) * 100);
+  const acc = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+
+  document.getElementById('pastSolvedStat').textContent = `${solvedCount} / 45`;
+  document.getElementById('pastAccStat').textContent = `${acc}%`;
+  document.getElementById('pastPctText').textContent = `${pct}%`;
+  document.getElementById('pastProgressFill').style.width = `${pct}%`;
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-state">선택한 필터 조건에 해당하는 문항이 없습니다.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((q, idx) => buildQuestionHTML(q, idx + 1, {
+    userAns: state.pastData.answers[q.id],
+    isStar: !!state.pastData.stars[q.id],
+    showResult: state.pastData.answers[q.id] !== undefined,
+    onSelectFn: 'selectPastOption',
+    onStarFn: 'togglePastStar'
+  })).join('');
+}
+
+function selectPastOption(qId, optIdx) {
+  state.pastData.answers[qId] = optIdx;
+  savePast();
+  renderPast();
+}
+
+function togglePastStar(qId) {
+  state.pastData.stars[qId] = !state.pastData.stars[qId];
+  savePast();
+  renderPast();
+  showToast(state.pastData.stars[qId] ? '별표 문항에 추가되었습니다' : '별표가 해제되었습니다');
+}
+
+function setPastFilter(key, val, btn) {
+  state.pastFilter[key] = val;
+  document.querySelectorAll('#pastCatChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderPast();
+}
+
+function togglePastStarFilter(btn) {
+  state.pastFilter.starOnly = !state.pastFilter.starOnly;
+  btn.classList.toggle('active', state.pastFilter.starOnly);
+  renderPast();
+}
+
+function togglePastUnsolvedFilter(btn) {
+  state.pastFilter.unsolvedOnly = !state.pastFilter.unsolvedOnly;
+  btn.classList.toggle('active', state.pastFilter.unsolvedOnly);
+  renderPast();
+}
+
+function resetPastProgress() {
+  state.pastData.answers = {};
+  savePast();
+  renderPast();
+  showToast('단골 기출 풀이 기록이 초기화되었습니다');
+}
+
+// ==================== 8. 기출 응용 변형 35제 렌더링 ====================
+function getOrderedVariants() {
+  if (!state.varData.order || state.varData.order.length !== VARIANTS_DB.length) {
+    return VARIANTS_DB;
+  }
+  return state.varData.order.map(id => VARIANTS_DB.find(v => v.id === id)).filter(Boolean);
+}
+
+function renderVariants() {
+  const container = document.getElementById('variantContainer');
+  const ordered = getOrderedVariants();
+  const filtered = state.varFilter === 'all'
+    ? ordered
+    : ordered.filter(q => q.vtype === state.varFilter);
+
+  const solvedIds = Object.keys(state.varData.answers);
+  const solvedCount = solvedIds.length;
+  const correctCount = solvedIds.filter(id => {
+    const q = VARIANTS_DB.find(item => item.id === Number(id));
+    return q && state.varData.answers[id] === q.ans;
+  }).length;
+  const pct = Math.round((solvedCount / VARIANTS_DB.length) * 100);
+  const acc = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+
+  document.getElementById('varSolvedStat').textContent = `${solvedCount} / ${VARIANTS_DB.length}`;
+  document.getElementById('varAccStat').textContent = `${acc}%`;
+  document.getElementById('varPctText').textContent = `${pct}%`;
+  document.getElementById('varProgressFill').style.width = `${pct}%`;
+
+  container.innerHTML = filtered.map((q, idx) => buildQuestionHTML(q, idx + 1, {
+    userAns: state.varData.answers[q.id],
+    isStar: !!state.varData.stars[q.id],
+    showResult: state.varData.answers[q.id] !== undefined,
+    isVariant: true,
+    onSelectFn: 'selectVarOption',
+    onStarFn: 'toggleVarStar'
+  })).join('');
+}
+
+function selectVarOption(qId, optIdx) {
+  state.varData.answers[qId] = optIdx;
+  saveVar();
+  renderVariants();
+}
+
+function toggleVarStar(qId) {
+  state.varData.stars[qId] = !state.varData.stars[qId];
+  saveVar();
+  renderVariants();
+  showToast(state.varData.stars[qId] ? '별표 문항에 추가되었습니다' : '별표가 해제되었습니다');
+}
+
+function setVarFilter(vtype, btn) {
+  state.varFilter = vtype;
+  document.querySelectorAll('#varTypeChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderVariants();
+}
+
+function shuffleVariants() {
+  const ids = VARIANTS_DB.map(v => v.id);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  state.varData.order = ids;
+  saveVar();
+  renderVariants();
+  showToast('변형문제 순서가 무작위로 섞였습니다');
+}
+
+function resetVarProgress() {
+  state.varData.answers = {};
+  saveVar();
+  renderVariants();
+  showToast('변형문제 풀이 기록이 초기화되었습니다');
+}
+
+// ==================== 9. 랜덤 기출 40제 & 전용 오답노트 ====================
+function getActiveExamSourcePool() {
+  const mode = state.examData.poolMode || 'mixed';
+  if (mode === 'past') return QUESTIONS_DB;
+  if (mode === 'variant') return VARIANTS_DB; // 35문항 전체 출제
+  return ALL_QUESTIONS;
+}
+
+function generateNewExam(silent = false) {
+  const sourcePool = getActiveExamSourcePool();
+  const targetCount = Math.min(40, sourcePool.length);
+
+  const weighted = sourcePool.map(q => ({
+    id: q.id,
+    weight: Math.pow(q.freq, 1.3) + Math.random() * 1.8
+  }));
+  weighted.sort((a, b) => b.weight - a.weight);
+  const picked = weighted.slice(0, targetCount).map(p => p.id);
+
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+
+  state.examData.ids = picked;
+  state.examData.answers = {};
+  state.examData.submitted = false;
+  saveExam();
+  renderExam();
+  if (!silent) showToast(`새로운 랜덤 ${targetCount}문제가 출제되었습니다`);
+}
+
+function cycleExamPool() {
+  const order = ['mixed', 'past', 'variant'];
+  const cur = state.examData.poolMode || 'mixed';
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  state.examData.poolMode = next;
+  generateNewExam(true);
+  const labels = {
+    mixed: '기출 + 변형 혼합 모드로 전환되었습니다',
+    past: '기출 원형 전용 모드로 전환되었습니다',
+    variant: '변형문제 집중 모드로 전환되었습니다'
+  };
+  showToast(labels[next]);
+}
+
+function renderExam() {
+  const sourcePool = getActiveExamSourcePool();
+  const expectedLen = Math.min(40, sourcePool.length);
+  if (!state.examData.ids || state.examData.ids.length !== expectedLen) {
+    generateNewExam(true);
+    return;
+  }
+
+  const wrongIds = Object.keys(state.examData.wrongBank);
+  document.getElementById('wrongCountBadge').textContent = wrongIds.length;
+
+  const isQuizSub = state.examData.sub === 'quiz';
+  document.getElementById('examSubQuizBtn').classList.toggle('active', isQuizSub);
+  document.getElementById('examSubWrongBtn').classList.toggle('active', !isQuizSub);
+  document.getElementById('examActionGroup').style.display = isQuizSub ? 'flex' : 'none';
+  document.getElementById('examStatusPanel').style.display = isQuizSub ? 'block' : 'none';
+  document.getElementById('examQuizContainer').style.display = isQuizSub ? 'grid' : 'none';
+  document.getElementById('examWrongContainer').style.display = isQuizSub ? 'none' : 'grid';
+
+  const mode = state.examData.poolMode || 'mixed';
+  const poolBtnText = {
+    mixed: '출제: 기출+변형 혼합',
+    past: '출제: 기출 원형만',
+    variant: '출제: 변형문제만'
+  };
+  const poolDescText = {
+    mixed: '기출 85제 + 변형 35제(총 120제)에서 빈출 가중 40문항 출제',
+    past: '기출 원형 85제에서 빈출 가중 40문항 출제',
+    variant: '기출 응용 변형 35제 전 문항 무작위 출제'
+  };
+  document.getElementById('examPoolBtn').textContent = poolBtnText[mode];
+  document.getElementById('examPoolDesc').textContent = poolDescText[mode];
+
+  document.getElementById('examModeToggleBtn').textContent =
+    state.examData.instantGrade ? '채점: 즉시 확인' : '채점: 종료 후 일괄';
+
+  if (isQuizSub) {
+    renderExamQuiz();
+  } else {
+    renderExamWrongBank();
+  }
+}
+
+function renderExamQuiz() {
+  const quizContainer = document.getElementById('examQuizContainer');
+  const jumpGrid = document.getElementById('examJumpGrid');
+  const { ids, answers, instantGrade, submitted } = state.examData;
+  const total = ids.length;
+
+  let solved = 0;
+  let correct = 0;
+
+  ids.forEach(id => {
+    const q = ALL_QUESTIONS.find(item => item.id === id);
+    if (q && answers[id] !== undefined) {
+      solved++;
+      if (answers[id] === q.ans) correct++;
+    }
+  });
+
+  const scoreText = document.getElementById('examScoreText');
+  if (submitted) {
+    const score = Math.round((correct / total) * 100);
+    scoreText.textContent = `최종 점수: ${score}점 (${correct} / ${total} 정답)`;
+  } else {
+    scoreText.textContent = `진행 중 (${solved} / ${total} 풀이 · 정답 ${correct}개)`;
+  }
+
+  jumpGrid.innerHTML = ids.map((id, idx) => {
+    const q = ALL_QUESTIONS.find(item => item.id === id);
+    const uAns = answers[id];
+    const showRes = submitted || (instantGrade && uAns !== undefined);
+    let cls = 'jump-dot';
+    if (showRes && uAns !== undefined) {
+      cls += uAns === q.ans ? ' ok' : ' no';
+    } else if (uAns !== undefined) {
+      cls += ' done';
+    }
+    return `<button class="${cls}" onclick="scrollToExamQ(${idx})">${idx + 1}</button>`;
+  }).join('');
+
+  quizContainer.innerHTML = ids.map((id, idx) => {
+    const q = ALL_QUESTIONS.find(item => item.id === id);
+    const uAns = answers[id];
+    const showResult = submitted || (instantGrade && uAns !== undefined);
+    return buildQuestionHTML(q, idx + 1, {
+      userAns: uAns,
+      isStar: false,
+      hideStar: true,
+      isVariant: q.id >= 100,
+      showResult,
+      domId: `exam-q-${idx}`,
+      onSelectFn: 'selectExamOption'
+    });
+  }).join('');
+}
+
+function selectExamOption(qId, optIdx) {
+  if (state.examData.submitted) return;
+  state.examData.answers[qId] = optIdx;
+
+  if (state.examData.instantGrade) {
+    const q = ALL_QUESTIONS.find(item => item.id === qId);
+    if (q && optIdx !== q.ans) {
+      const prev = state.examData.wrongBank[qId]?.wrongCount || 0;
+      state.examData.wrongBank[qId] = { wrongCount: prev + 1, lastUserAns: optIdx };
+    }
+  }
+  saveExam();
+  renderExam();
+}
+
+function submitExam() {
+  state.examData.submitted = true;
+  state.examData.ids.forEach(id => {
+    const q = ALL_QUESTIONS.find(item => item.id === id);
+    const uAns = state.examData.answers[id];
+    if (q && uAns !== undefined && uAns !== q.ans) {
+      const prev = state.examData.wrongBank[id]?.wrongCount || 0;
+      state.examData.wrongBank[id] = { wrongCount: prev + 1, lastUserAns: uAns };
+    }
+  });
+  saveExam();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('채점이 완료되었습니다. 틀린 문제는 전용 오답노트에 저장됩니다.');
+}
+
+function toggleExamGradingMode() {
+  state.examData.instantGrade = !state.examData.instantGrade;
+  saveExam();
+  renderExam();
+  showToast(state.examData.instantGrade ? '보기 선택 즉시 정답을 확인합니다' : '풀이 완료 후 일괄 채점합니다');
+}
+
+function scrollToExamQ(idx) {
+  const el = document.getElementById(`exam-q-${idx}`);
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY - 82;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+
+function switchExamSub(sub) {
+  state.examData.sub = sub;
+  saveExam();
+  renderExam();
+}
+
+let wrongTempAnswers = {};
+
+function renderExamWrongBank() {
+  const container = document.getElementById('examWrongContainer');
+  const wrongIds = Object.keys(state.examData.wrongBank).map(Number);
+
+  if (!wrongIds.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p style="font-weight:700;color:var(--text-main);margin-bottom:6px;">누적된 오답이 없습니다</p>
+        <p>랜덤 모의고사에서 틀린 문제(기출·변형 모두 포함)가 자동으로 모이며,<br>다시 풀어 맞히면 오답노트에서 자동으로 완료 처리됩니다.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = wrongIds.map((id, idx) => {
+    const q = ALL_QUESTIONS.find(item => item.id === id);
+    const info = state.examData.wrongBank[id];
+    const retryAns = wrongTempAnswers[id];
+    return buildQuestionHTML(q, idx + 1, {
+      userAns: retryAns,
+      hideStar: true,
+      isVariant: q.id >= 100,
+      extraBadge: `오답 ${info.wrongCount}회`,
+      showResult: retryAns !== undefined,
+      onSelectFn: 'retryWrongOption'
+    });
+  }).join('');
+}
+
+function retryWrongOption(qId, optIdx) {
+  const q = ALL_QUESTIONS.find(item => item.id === qId);
+  wrongTempAnswers[qId] = optIdx;
+  renderExamWrongBank();
+
+  if (q && optIdx === q.ans) {
+    showToast('정답입니다! 1.2초 후 오답노트에서 마스터 처리됩니다.');
+    setTimeout(() => {
+      delete state.examData.wrongBank[qId];
+      delete wrongTempAnswers[qId];
+      saveExam();
+      renderExam();
+    }, 1200);
+  } else {
+    showToast('아쉽습니다. 하단 해설을 확인하고 다시 도전해 보세요.');
+  }
+}
+
+// ==================== 10. 공통 문항 카드 빌더 ====================
+function buildQuestionHTML(q, displayNum, opts) {
+  const { userAns, isStar, hideStar, showResult, extraBadge, isVariant, domId, onSelectFn, onStarFn } = opts;
+  const catNames = { '위생': '급배수·위생', '공조': '공조·난방', '전기소방': '전기·소방·가스' };
+  const nums = ['①', '②', '③', '④', '⑤'];
+
+  let cardStatusCls = '';
+  if (showResult && userAns !== undefined) {
+    cardStatusCls = userAns === q.ans ? 'answered-correct' : 'answered-wrong';
+  }
+
+  return `
+    <article class="q-card ${cardStatusCls}" ${domId ? `id="${domId}"` : ''}>
+      <div class="q-meta">
+        <div class="q-badges">
+          <span class="badge badge-cat">${catNames[q.cat]}</span>
+          ${isVariant ? `<span class="badge badge-variant">변형 · ${q.vtype || '응용'}</span>` : `<span class="badge badge-freq">출제 ${q.freq}회</span>`}
+          <span class="badge">${q.src}</span>
+          ${extraBadge ? `<span class="badge" style="background:var(--danger-soft);color:var(--danger);border-color:transparent;">${extraBadge}</span>` : ''}
+        </div>
+        ${!hideStar ? `
+          <button class="star-btn ${isStar ? 'active' : ''}" onclick="${onStarFn}(${q.id})" aria-label="별표 저장">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="${isStar ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        ` : ''}
+      </div>
+
+      <div class="q-title"><span style="color:${isVariant ? 'var(--purple)' : 'var(--primary)'};margin-right:6px;">${displayNum}.</span>${q.q}</div>
+
+      <div class="options-list">
+        ${q.opts.map((optText, i) => {
+          let cls = 'opt-btn';
+          if (showResult) {
+            if (i === q.ans) cls += ' correct';
+            else if (i === userAns) cls += ' wrong';
+          } else if (i === userAns) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" onclick="${onSelectFn}(${q.id}, ${i})">
+              <span class="opt-num">${nums[i]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${showResult ? `
+        <div class="exp-box ${isVariant ? 'variant-exp' : ''}">
+          <div class="exp-title">
+            <span>정답 ${nums[q.ans]}</span>
+            <span style="color:${userAns === q.ans ? 'var(--success)' : 'var(--danger)'};font-size:12px;">
+              (${userAns === q.ans ? '정답입니다' : '오답입니다'})
+            </span>
+          </div>
+          <div>${q.exp}</div>
+        </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+// ==================== 초기화 ====================
+initTheme();
+renderNotes();
+renderPast();
+renderVariants();
+renderExam();
+setTimeout(updateTopIndicator, 60);
+</script>
+</body>
+</html>
